@@ -1,0 +1,12 @@
+{
+  "name": "WAMO 万模汇",
+  "slug": "wamo",
+  "aliases": ["aiwmh"],
+  "category": "Gateway",
+  "website": "https://aiwmh.com/",
+  "api_base_url": "https://aiwmh.com/v1",
+  "popular_models": ["gpt-4o-mini"],
+  "env_variable": "WAMO_API_KEY",
+  "openai_compatible": true,
+  "notes": "Hosted AI API gateway with OpenAI-compatible model discovery and Chat Completions. Model access is account-specific; check GET /v1/models and the public pricing catalog before use."
+}
