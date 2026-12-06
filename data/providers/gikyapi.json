@@ -1,0 +1,18 @@
+{
+  "name": "Giky API",
+  "slug": "gikyapi",
+  "aliases": [
+    "giky-api"
+  ],
+  "category": "Image / Video",
+  "website": "https://gikyapi.com/",
+  "api_base_url": "https://gikyapi.com",
+  "popular_models": [
+    "seedance-2-5",
+    "wan-3-0",
+    "qwen-image"
+  ],
+  "env_variable": "GIKY_API_KEY",
+  "openai_compatible": false,
+  "notes": "Asynchronous image and video generation via POST /v1/tasks and GET /v1/tasks/{id}. Server-side bearer key and metered prepaid credits for generation. The keyless /api/catalog endpoint is documented for model discovery. Official contract: https://gikyapi.com/openapi.json"
+}
