@@ -1,0 +1,11 @@
+{
+  "name": "Shop AI Pro",
+  "slug": "shopaipro",
+  "aliases": ["ShopAIPro"],
+  "category": "Gateway",
+  "website": "https://shopaipro.tech/docs/codex-cli",
+  "api_base_url": "https://shopaipro.tech/v1",
+  "popular_models": ["cx/gpt-6-sol"],
+  "openai_compatible": true,
+  "notes": "Hosted Codex CLI gateway with a Responses endpoint and plans priced in VND."
+}
