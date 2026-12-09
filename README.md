@@ -1,8 +1,8 @@
 # All AI providers
 
-**729 providers** · 9,079 model IDs · API URLs, env vars, and model names in one place.
+**729 providers** · 9,108 model IDs · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider, see [docs/contributing.md](docs/contributing.md). Updated 2026-12-08.
+Always confirm endpoints against official docs. To add or correct a provider, see [docs/contributing.md](docs/contributing.md). Updated 2026-12-09.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -944,7 +944,7 @@ Multi-vendor catalogs under one bill.
 | [ModelRush](https://modelrush.ai) | `https://api.modelrush.ai/v1` | modelrush/deepseek-v4.1-flash, modelrush/glm-5.3 | `MODELRUSH_API_KEY` |
 | [Computorail](https://computorail.com) | `https://api.computorail.net/v1` | gpt-5.5, claude-sonnet-4-6 | `COMPUTORAIL_API_KEY` |
 | [Suanliqiao](https://suanliqiao.cn) | `https://suanliqiao.cn/v1` | kimi-k3, glm-5.3 | `SUANLIQIAO_API_KEY` |
-| [QCode.cc](https://qcode.cc) | `https://api.qcode.cc/openai/v1` | gpt-6.2-sol, glm-5.3, kimi-k3 | `QCODE_API_KEY` |
+| [QCode.cc](https://qcode.cc) | `https://api.qcode.cc/openai/v1` | gpt-6.2-sol, claude-opus-5-5, gemini-4-neon | `QCODE_API_KEY` |
 | [API2D](https://api2d.com) | `https://oa.api2d.net/v1` | dall-e-3, whisper-1, gpt-4o | `API2D_API_KEY` |
 | [CloseAI](https://www.closeai-asia.com) | `https://api.openai-proxy.org/v1` | gpt-4o | `CLOSEAI_API_KEY` |
 | [DMXAPI](https://www.dmxapi.cn) | `https://www.dmxapi.cn/v1` | gpt-5-mini | `DMXAPI_API_KEY` |
