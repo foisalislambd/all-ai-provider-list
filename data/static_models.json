@@ -10155,6 +10155,16 @@
       "deepseek/deepseek-v4.1-flash",
       "moonshotai/kimi-k3.1-pro",
       "z-ai/glm-5.3"
+    ],
+    "getimg": [
+      "seedream-5-lite",
+      "seedream-5-pro",
+      "gpt-image-2",
+      "gemini-3-1-flash-image",
+      "z-image-turbo",
+      "seedance-v1-pro-fast",
+      "kling-o3",
+      "wan-2-7"
     ]
   }
 }

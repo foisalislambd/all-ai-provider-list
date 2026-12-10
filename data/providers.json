@@ -12615,5 +12615,24 @@
     "env_variable": "IMAGERA_API_KEY",
     "openai_compatible": true,
     "notes": "OpenAI-compatible endpoint for 320+ language models from 48 labs on one key (POST /chat/completions, streaming); billed per token; public model list with per-token prices at https://api.imagera.ai/llm/v1/models (no key needed)"
+  },
+  {
+    "id": 732,
+    "name": "getimg.ai",
+    "slug": "getimg",
+    "aliases": [
+      "getimg.ai"
+    ],
+    "category": "Image / Video",
+    "website": "https://getimg.ai",
+    "api_base_url": "https://api.getimg.ai",
+    "popular_models": [
+      "seedream-5-lite",
+      "gpt-image-2",
+      "seedance-v1-pro-fast"
+    ],
+    "env_variable": "GETIMG_API_KEY",
+    "openai_compatible": false,
+    "notes": "Image and video generation API. Authenticate with a bearer token; endpoints are under /v2 and are not OpenAI-compatible."
   }
 ]
