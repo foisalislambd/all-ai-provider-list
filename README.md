@@ -1,6 +1,6 @@
 # All AI providers
 
-**730 providers** · 9,117 model IDs · API URLs, env vars, and model names in one place.
+**731 providers** · 9,123 model IDs · API URLs, env vars, and model names in one place.
 
 Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-10.
 
@@ -409,7 +409,7 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 214 |
+| [Gateways and routers](#gateways-and-routers) | 215 |
 | [Aggregators](#aggregators) | 28 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 31 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **730** |
+| **Total** | **731** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -917,6 +917,7 @@ One key, many upstream providers.
 | [WAMO 万模汇](https://aiwmh.com/) | `https://aiwmh.com/v1` | gpt-4o-mini | `WAMO_API_KEY` |
 | [Shop AI Pro](https://shopaipro.tech/docs/codex-cli) | `https://shopaipro.tech/v1` | cx/gpt-6-sol | — |
 | [Norma (NormaHub)](https://normahub.cc) | `https://api.normahub.cc/v1` | gpt-6.2-sol, claude-opus-5-5, gemini-4-neon | `NORMAHUB_API_KEY` |
+| [Imagera LLM API](https://imagera.ai/llm-api) | `https://api.imagera.ai/llm/v1` | anthropic/claude-opus-5.5, google/gemini-3.8-flash, x-ai/grok-4.7 | `IMAGERA_API_KEY` |
 
 ## Aggregators
 

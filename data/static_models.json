@@ -10147,6 +10147,14 @@
       "qwen4-max",
       "minimax-m4",
       "step-5"
+    ],
+    "imagera": [
+      "anthropic/claude-opus-5.5",
+      "google/gemini-3.8-flash",
+      "x-ai/grok-4.7",
+      "deepseek/deepseek-v4.1-flash",
+      "moonshotai/kimi-k3.1-pro",
+      "z-ai/glm-5.3"
     ]
   }
 }

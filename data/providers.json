@@ -12593,5 +12593,27 @@
     "env_variable": "NORMAHUB_API_KEY",
     "openai_compatible": true,
     "notes": "OpenAI- and Anthropic-compatible (/v1/messages at https://api.normahub.cc) gateway to 30 text, image, and video models with pay-as-you-go billing, per-key spend limits, and OAuth 2.0 + PKCE. Docs: https://normahub.cc/docs."
+  },
+  {
+    "id": 731,
+    "name": "Imagera LLM API",
+    "slug": "imagera",
+    "aliases": [
+      "imagera-llm-api"
+    ],
+    "category": "Gateway",
+    "website": "https://imagera.ai/llm-api",
+    "api_base_url": "https://api.imagera.ai/llm/v1",
+    "popular_models": [
+      "anthropic/claude-opus-5.5",
+      "google/gemini-3.8-flash",
+      "x-ai/grok-4.7",
+      "deepseek/deepseek-v4.1-flash",
+      "moonshotai/kimi-k3.1-pro",
+      "z-ai/glm-5.3"
+    ],
+    "env_variable": "IMAGERA_API_KEY",
+    "openai_compatible": true,
+    "notes": "OpenAI-compatible endpoint for 320+ language models from 48 labs on one key (POST /chat/completions, streaming); billed per token; public model list with per-token prices at https://api.imagera.ai/llm/v1/models (no key needed)"
   }
 ]
