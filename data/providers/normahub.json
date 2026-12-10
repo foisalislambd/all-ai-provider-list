@@ -4,9 +4,8 @@
   "aliases": ["NormaHub", "Norma"],
   "category": "Gateway",
   "website": "https://normahub.cc",
-  "docs": "https://normahub.cc/docs",
   "api_base_url": "https://api.normahub.cc/v1",
-  "env_var": "NORMAHUB_API_KEY",
+  "env_variable": "NORMAHUB_API_KEY",
   "popular_models": [
     "gpt-6.2-sol",
     "claude-opus-5-5",
@@ -19,5 +18,5 @@
     "qwen3.8-flash"
   ],
   "openai_compatible": true,
-  "notes": "OpenAI- and Anthropic-compatible (/v1/messages at https://api.normahub.cc) gateway to 30 text, image, and video models with pay-as-you-go billing, per-key spend limits, and OAuth 2.0 + PKCE."
+  "notes": "OpenAI- and Anthropic-compatible (/v1/messages at https://api.normahub.cc) gateway to 30 text, image, and video models with pay-as-you-go billing, per-key spend limits, and OAuth 2.0 + PKCE. Docs: https://normahub.cc/docs."
 }
