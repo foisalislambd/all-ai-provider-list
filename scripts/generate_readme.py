@@ -158,7 +158,7 @@ def generate_readme(providers: list[dict], model_count: int) -> str:
 
 **{total} providers** · {models_bit}API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider, see [docs/contributing.md](docs/contributing.md). Updated {now}.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated {now}.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -256,9 +256,11 @@ Env var names are in the tables above and in `python llm_lookup.py <slug>`.
 
 ## Contributing
 
-PRs welcome for new endpoints or corrected model IDs. See [docs/contributing.md](docs/contributing.md).
+A pull request that only adds `data/providers/<slug>.json`, or edits a provider file you originally added, and that passes **Check provider PR**, is squash-merged automatically. There is no required PR title, label, or one-provider limit. Any other path, a delete or rename, or an edit to someone else's provider stays open for a maintainer.
 
-Add a provider by creating `data/providers/<slug>.json`. Do not edit this README, `data/providers.json`, or `data/static_models.json` — they are generated after merge. Do not include an `id`; slugs are the identifier.
+Do not edit this README, `data/providers.json`, `data/static_models.json`, `data/models.json`, or `data/id_map.json`, and do not add an `id` field. The catalog build assigns the id and rewrites those files after merge.
+
+Step-by-step, the file schema, a copy-paste example, and the full list of auto-merge blockers: [docs/contributing.md](docs/contributing.md). Coding agents should follow [AGENTS.md](AGENTS.md).
 
 ```bash
 python llm_lookup.py <slug> --models
