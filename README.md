@@ -1,8 +1,8 @@
 # All AI providers
 
-**729 providers** · 9,108 model IDs · API URLs, env vars, and model names in one place.
+**730 providers** · 9,117 model IDs · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider, see [docs/contributing.md](docs/contributing.md). Updated 2026-12-09.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-10.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -409,7 +409,7 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 213 |
+| [Gateways and routers](#gateways-and-routers) | 214 |
 | [Aggregators](#aggregators) | 28 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 31 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **729** |
+| **Total** | **730** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -916,6 +916,7 @@ One key, many upstream providers.
 | [MartLLM](https://martllm.com) | `https://api.martllm.com/v1` | z-ai/glm-5.3, deepseek/deepseek-v4-pro, moonshotai/kimi-k2.6 | `MARTLLM_API_KEY` |
 | [WAMO 万模汇](https://aiwmh.com/) | `https://aiwmh.com/v1` | gpt-4o-mini | `WAMO_API_KEY` |
 | [Shop AI Pro](https://shopaipro.tech/docs/codex-cli) | `https://shopaipro.tech/v1` | cx/gpt-6-sol | — |
+| [Norma (NormaHub)](https://normahub.cc) | `https://api.normahub.cc/v1` | gpt-6.2-sol, claude-opus-5-5, gemini-4-neon | `NORMAHUB_API_KEY` |
 
 ## Aggregators
 
@@ -1233,9 +1234,11 @@ Env var names are in the tables above and in `python llm_lookup.py <slug>`.
 
 ## Contributing
 
-PRs welcome for new endpoints or corrected model IDs. See [docs/contributing.md](docs/contributing.md).
+A pull request that only adds `data/providers/<slug>.json`, or edits a provider file you originally added, and that passes **Check provider PR**, is squash-merged automatically. There is no required PR title, label, or one-provider limit. Any other path, a delete or rename, or an edit to someone else's provider stays open for a maintainer.
 
-Add a provider by creating `data/providers/<slug>.json`. Do not edit this README, `data/providers.json`, or `data/static_models.json` — they are generated after merge. Do not include an `id`; slugs are the identifier.
+Do not edit this README, `data/providers.json`, `data/static_models.json`, `data/models.json`, or `data/id_map.json`, and do not add an `id` field. The catalog build assigns the id and rewrites those files after merge.
+
+Step-by-step, the file schema, a copy-paste example, and the full list of auto-merge blockers: [docs/contributing.md](docs/contributing.md). Coding agents should follow [AGENTS.md](AGENTS.md).
 
 ```bash
 python llm_lookup.py <slug> --models
