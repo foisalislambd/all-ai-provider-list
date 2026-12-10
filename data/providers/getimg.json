@@ -1,0 +1,28 @@
+{
+  "name": "getimg.ai",
+  "slug": "getimg",
+  "aliases": [
+    "getimg.ai"
+  ],
+  "category": "Image / Video",
+  "website": "https://getimg.ai",
+  "api_base_url": "https://api.getimg.ai",
+  "popular_models": [
+    "seedream-5-lite",
+    "gpt-image-2",
+    "seedance-v1-pro-fast"
+  ],
+  "env_variable": "GETIMG_API_KEY",
+  "openai_compatible": false,
+  "notes": "Image and video generation API. Authenticate with a bearer token; endpoints are under /v2 and are not OpenAI-compatible.",
+  "models": [
+    "seedream-5-lite",
+    "seedream-5-pro",
+    "gpt-image-2",
+    "gemini-3-1-flash-image",
+    "z-image-turbo",
+    "seedance-v1-pro-fast",
+    "kling-o3",
+    "wan-2-7"
+  ]
+}
