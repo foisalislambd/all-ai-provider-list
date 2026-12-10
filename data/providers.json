@@ -12567,5 +12567,31 @@
     ],
     "openai_compatible": true,
     "notes": "Hosted Codex CLI gateway with a Responses endpoint and plans priced in VND."
+  },
+  {
+    "id": 730,
+    "name": "Norma (NormaHub)",
+    "slug": "normahub",
+    "aliases": [
+      "NormaHub",
+      "Norma"
+    ],
+    "category": "Gateway",
+    "website": "https://normahub.cc",
+    "api_base_url": "https://api.normahub.cc/v1",
+    "popular_models": [
+      "gpt-6.2-sol",
+      "claude-opus-5-5",
+      "gemini-4-neon",
+      "grok-4.7",
+      "deepseek-v4.1-flash-1017",
+      "glm-5.4",
+      "kimi-k3.1-pro",
+      "minimax-m4",
+      "qwen3.8-flash"
+    ],
+    "env_variable": "NORMAHUB_API_KEY",
+    "openai_compatible": true,
+    "notes": "OpenAI- and Anthropic-compatible (/v1/messages at https://api.normahub.cc) gateway to 30 text, image, and video models with pay-as-you-go billing, per-key spend limits, and OAuth 2.0 + PKCE. Docs: https://normahub.cc/docs."
   }
 ]
