@@ -1,0 +1,25 @@
+{
+  "name": "Rubk",
+  "slug": "rubk",
+  "aliases": [
+    "rubk.ai"
+  ],
+  "category": "Aggregator",
+  "website": "https://rubk.ai",
+  "api_base_url": "https://rubk.ai/v1",
+  "popular_models": [
+    "gpt-6.2-sol",
+    "gpt-6.2-astra",
+    "gemini-4-carbon",
+    "gpt-6-astra"
+  ],
+  "env_variable": "RUBK_API_KEY",
+  "openai_compatible": true,
+  "notes": "OpenAI-compatible inference gateway with native Gemini endpoints. The four listed models are free for a limited time; current terms: https://rubk.ai/pricing.",
+  "models": [
+    "gemini-4-carbon",
+    "gpt-6-astra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+  ]
+}
