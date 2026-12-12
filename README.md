@@ -1,6 +1,6 @@
 # All AI providers
 
-**733 providers** · 9,134 model IDs · API URLs, env vars, and model names in one place.
+**734 providers** · 9,138 model IDs · API URLs, env vars, and model names in one place.
 
 Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-12.
 
@@ -410,7 +410,7 @@ print(client.chat.completions.create(
 | [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
 | [Gateways and routers](#gateways-and-routers) | 216 |
-| [Aggregators](#aggregators) | 28 |
+| [Aggregators](#aggregators) | 29 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
 | [Search APIs](#search-apis) | 23 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 31 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **733** |
+| **Total** | **734** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -954,6 +954,7 @@ Multi-vendor catalogs under one bill.
 | [Mammouth AI](https://mammouth.ai) | `https://api.mammouth.ai/v1` | mammouth-recommended, gpt-6-luna, claude-sonnet-5-5 | `MAMMOUTH_API_KEY` |
 | [OhMyGPT](https://www.ohmygpt.com) | `https://api.ohmygpt.com/v1` | anthropic/claude-fable-5, anthropic/claude-fable-5-1, anthropic/claude-fable-5-2 | `OHMYGPT_API_KEY` |
 | [11book](https://11book.ai/) | `https://api.11book.ai/v1` | claude-sonnet-5-5 | `BOOK_API_KEY` |
+| [Rubk](https://rubk.ai) | `https://rubk.ai/v1` | gpt-6.2-sol, gpt-6.2-astra, gemini-4-carbon | `RUBK_API_KEY` |
 
 ## OAuth and IDE
 

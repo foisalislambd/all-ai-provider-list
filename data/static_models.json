@@ -10170,6 +10170,12 @@
       "deepseek-chat",
       "deepseek-chat-lite",
       "deepseek-reasoner"
+    ],
+    "rubk": [
+      "gemini-4-carbon",
+      "gpt-6-astra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
     ]
   }
 }
