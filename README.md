@@ -1,6 +1,6 @@
 # All AI providers
 
-**735 providers** · 9,144 model IDs · API URLs, env vars, and model names in one place.
+**736 providers** · 9,144 model IDs · API URLs, env vars, and model names in one place.
 
 Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-12.
 
@@ -410,7 +410,7 @@ print(client.chat.completions.create(
 | [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
 | [Gateways and routers](#gateways-and-routers) | 217 |
-| [Aggregators](#aggregators) | 29 |
+| [Aggregators](#aggregators) | 30 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
 | [Search APIs](#search-apis) | 23 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 31 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **735** |
+| **Total** | **736** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -956,6 +956,7 @@ Multi-vendor catalogs under one bill.
 | [OhMyGPT](https://www.ohmygpt.com) | `https://api.ohmygpt.com/v1` | anthropic/claude-fable-5, anthropic/claude-fable-5-1, anthropic/claude-fable-5-2 | `OHMYGPT_API_KEY` |
 | [11book](https://11book.ai/) | `https://api.11book.ai/v1` | claude-sonnet-5-5 | `BOOK_API_KEY` |
 | [Rubk](https://rubk.ai) | `https://rubk.ai/v1` | gpt-6.2-sol, gpt-6.2-astra, gemini-4-carbon | `RUBK_API_KEY` |
+| [水果 AI 中转站](https://www.cscxigua.com/) | `https://api.cscxigua.com/v1` | — | — |
 
 ## OAuth and IDE
 
