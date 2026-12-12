@@ -1,6 +1,6 @@
 # All AI providers
 
-**734 providers** · 9,138 model IDs · API URLs, env vars, and model names in one place.
+**735 providers** · 9,144 model IDs · API URLs, env vars, and model names in one place.
 
 Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-12.
 
@@ -409,7 +409,7 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 216 |
+| [Gateways and routers](#gateways-and-routers) | 217 |
 | [Aggregators](#aggregators) | 29 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 31 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **734** |
+| **Total** | **735** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -919,6 +919,7 @@ One key, many upstream providers.
 | [Norma (NormaHub)](https://normahub.cc) | `https://api.normahub.cc/v1` | gpt-6.2-sol, claude-opus-5-5, gemini-4-neon | `NORMAHUB_API_KEY` |
 | [Imagera LLM API](https://imagera.ai/llm-api) | `https://api.imagera.ai/llm/v1` | anthropic/claude-opus-5.5, google/gemini-3.8-flash, x-ai/grok-4.7 | `IMAGERA_API_KEY` |
 | [Modelry](https://tokenaimodels.com) | `https://api.tokenaimodels.com/v1` | deepseek-chat, deepseek-reasoner | `MODELRY_API_KEY` |
+| [Atlara](https://atlara.ai) | `https://api.atlara.ai/v1` | DeepSeek-V4.1-Flash, GLM-5.3, qwen/qwen3.8-27b | `ATLARA_API_KEY` |
 
 ## Aggregators
 
