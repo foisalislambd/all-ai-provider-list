@@ -1,0 +1,9 @@
+{
+  "name": "水果 AI 中转站",
+  "slug": "cscxigua",
+  "category": "Aggregator",
+  "website": "https://www.cscxigua.com/",
+  "api_base_url": "https://api.cscxigua.com/v1",
+  "openai_compatible": true,
+  "notes": "One API key provides access to GPT, Claude, Gemini and DeepSeek models."
+}
