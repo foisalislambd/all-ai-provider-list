@@ -12634,5 +12634,23 @@
     "env_variable": "GETIMG_API_KEY",
     "openai_compatible": false,
     "notes": "Image and video generation API. Authenticate with a bearer token; endpoints are under /v2 and are not OpenAI-compatible."
+  },
+  {
+    "id": 733,
+    "name": "Modelry",
+    "slug": "modelry",
+    "aliases": [
+      "tokenaimodels"
+    ],
+    "category": "Gateway",
+    "website": "https://tokenaimodels.com",
+    "api_base_url": "https://api.tokenaimodels.com/v1",
+    "popular_models": [
+      "deepseek-chat",
+      "deepseek-reasoner"
+    ],
+    "env_variable": "MODELRY_API_KEY",
+    "openai_compatible": true,
+    "notes": "DeepSeek-only OpenAI-compatible reseller. Prepaid per-token billing metered in micro-USD; per-key spend caps; no card required to start ($0.50 signup credit)."
   }
 ]

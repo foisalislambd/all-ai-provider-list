@@ -10165,6 +10165,11 @@
       "seedance-v1-pro-fast",
       "kling-o3",
       "wan-2-7"
+    ],
+    "modelry": [
+      "deepseek-chat",
+      "deepseek-chat-lite",
+      "deepseek-reasoner"
     ]
   }
 }
