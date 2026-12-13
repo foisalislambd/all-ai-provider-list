@@ -1,0 +1,10 @@
+{
+  "name": "Vitrie",
+  "slug": "vitrie",
+  "category": "Gateway",
+  "website": "https://vitrie.com.tr",
+  "api_base_url": "https://vitrie.com.tr/v1",
+  "popular_models": ["claude-sonnet-5.5", "claude-opus-5.5", "gpt-5.2", "deepseek-chat", "qwen3-coder-next"],
+  "openai_compatible": true,
+  "notes": "Hosted gateway with OpenAI-compatible (/v1) and Anthropic-compatible endpoints, one key for Claude, GPT, DeepSeek and Qwen models, pay as you go with some free models."
+}
