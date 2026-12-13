@@ -8,6 +8,6 @@
   "popular_models": ["deepseek-chat", "deepseek-reasoner"],
   "env_variable": "MODELRY_API_KEY",
   "openai_compatible": true,
-  "notes": "DeepSeek-only OpenAI-compatible reseller. Prepaid per-token billing metered in micro-USD; per-key spend caps; no card required to start ($0.50 signup credit).",
+  "notes": "OpenAI-compatible endpoint serving DeepSeek models. Prepaid credit, per-token billing; peak/off-peak pricing published in pricing.json.",
   "models": ["deepseek-chat", "deepseek-chat-lite", "deepseek-reasoner"]
 }
