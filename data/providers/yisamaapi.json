@@ -1,0 +1,13 @@
+{
+  "name": "YisamaAPI",
+  "slug": "yisamaapi",
+  "aliases": ["Yisama"],
+  "category": "Gateway",
+  "website": "https://api.yisama.asia/",
+  "api_base_url": "https://api.yisama.asia/v1",
+  "popular_models": ["gpt-6-sol", "claude-opus-5-5", "deepseek-v4-pro"],
+  "env_variable": "YISAMA_API_KEY",
+  "openai_compatible": true,
+  "notes": "Third-party gateway with model and group-based pricing and a separate daily token pool shared across users.",
+  "models": ["gpt-6-sol", "claude-opus-5-5", "deepseek-v4-pro"]
+}
