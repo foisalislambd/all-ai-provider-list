@@ -1,0 +1,11 @@
+{
+  "name": "iAgent",
+  "slug": "iagent",
+  "category": "Gateway",
+  "website": "https://ai.iagent.dev/",
+  "api_base_url": "https://ai.iagent.dev/v1",
+  "popular_models": ["gpt-6.3-astra"],
+  "env_variable": "IAGENT_API_KEY",
+  "openai_compatible": true,
+  "notes": "Use the OpenAI-compatible Responses endpoint for Codex. Available models and rates depend on the API key’s group. Claude Code uses a separate Anthropic-compatible base URL."
+}
