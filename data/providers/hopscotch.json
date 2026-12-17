@@ -1,0 +1,16 @@
+{
+  "name": "Hopscotch",
+  "slug": "hopscotch",
+  "category": "Gateway",
+  "website": "https://hopscotchlabs.ai",
+  "api_base_url": "https://api.hopscotchlabs.ai/v1",
+  "popular_models": [
+    "z-ai/glm-5.3",
+    "google-aistudio/gemini-4-neon",
+    "moonshot-kimi/kimi-k3.1-pro",
+    "anthropic/claude-sonnet-5-5"
+  ],
+  "env_variable": "HOPSCOTCH_API_KEY",
+  "openai_compatible": true,
+  "notes": "OpenAI-compatible LLM router with 500+ models at provider rate-card prices. Model ids are pinned as provider/model (for example z-ai/glm-5.3); GET https://api.hopscotchlabs.ai/v1/models lists them with a key. Docs: https://docs.hopscotchlabs.ai/integrations/overview."
+}
