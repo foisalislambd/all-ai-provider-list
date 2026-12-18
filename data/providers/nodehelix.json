@@ -1,0 +1,33 @@
+{
+  "name": "NodeHelix",
+  "slug": "nodehelix",
+  "category": "Gateway",
+  "website": "https://nodehelix.io",
+  "api_base_url": "https://nodehelix.io/api/v1",
+  "popular_models": [
+    "deepseek-v4.1-flash",
+    "deepseek-v4-pro",
+    "seedance-2.5"
+  ],
+  "openai_compatible": true,
+  "notes": "OpenAI-compatible gateway from Indonesia for DeepSeek, GLM and Seed chat models, Seedream images and Seedance video; pay per use from a prepaid rupiah balance topped up by QRIS or bank virtual account.",
+  "models": [
+    "deepseek-v4.1-flash-economy",
+    "deepseek-v4.1-flash",
+    "deepseek-v4-pro",
+    "glm-5.4",
+    "glm-5.3-flash",
+    "glm-5.2",
+    "seed-2.1-turbo",
+    "seed-2.0-pro",
+    "seed-2.0-lite",
+    "seed-2.0-mini",
+    "seed-2.0-code",
+    "seedance-2.0-mini",
+    "seedance-2.5",
+    "seedream-5.5",
+    "seedream-5.0-pro",
+    "seedream-4.0",
+    "seedream-5.0-flash"
+  ]
+}
