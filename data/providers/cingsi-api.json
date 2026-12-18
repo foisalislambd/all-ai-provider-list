@@ -1,0 +1,13 @@
+{
+  "name": "Cingsi API",
+  "slug": "cingsi-api",
+  "aliases": ["辞思 API"],
+  "category": "Gateway",
+  "website": "https://api.cingsi.xyz",
+  "api_base_url": "https://api.cingsi.xyz/v1",
+  "popular_models": ["deepseek-v4.1-flash", "glm-5.4", "kimi-k3"],
+  "env_variable": "CINGSI_API_KEY",
+  "openai_compatible": true,
+  "notes": "OpenAI-compatible gateway; Chinese models at 0.1x official pricing plus GPT, Claude and Gemini groups; pay-as-you-go with Alipay/WeChat top-up.",
+  "models": ["deepseek-v4.1-flash", "glm-5.4", "glm-5.3", "kimi-k3"]
+}
