@@ -1,0 +1,18 @@
+{
+  "name": "Anti-Refusal",
+  "slug": "antirefusal",
+  "category": "Specialized",
+  "website": "https://antirefusal.com/en/",
+  "api_base_url": "https://api.antirefusal.com/v1",
+  "popular_models": [
+    "deepseek-v4.1-flash-uncensored",
+    "deepseek-v4.1-flash-1214"
+  ],
+  "env_variable": "ANTI_REFUSAL_API_KEY",
+  "openai_compatible": true,
+  "notes": "Prepaid Chat Completions for individuals using DeepSeek V4.1 Flash 1214 (Original or Abliterated). A partner processes every Original request and may retain conversations. Model IDs, rates and processing: https://antirefusal.com/models.json",
+  "models": [
+    "deepseek-v4.1-flash-uncensored",
+    "deepseek-v4.1-flash-1214"
+  ]
+}
