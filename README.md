@@ -1,6 +1,6 @@
 # All AI providers
 
-**756 providers** · 9,332 model IDs · API URLs, env vars, and model names in one place.
+**757 providers** · 9,333 model IDs · API URLs, env vars, and model names in one place.
 
 Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-23.
 
@@ -409,7 +409,7 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 232 |
+| [Gateways and routers](#gateways-and-routers) | 233 |
 | [Aggregators](#aggregators) | 33 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 33 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **756** |
+| **Total** | **757** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -935,6 +935,7 @@ One key, many upstream providers.
 | [伍六七API](https://vooqi.xyz/) | `https://vooqi.xyz/v1` | gpt-image-2 | — |
 | [Hopscotch](https://hopscotchlabs.ai) | `https://api.hopscotchlabs.ai/v1` | z-ai/glm-5.3, google-aistudio/gemini-4-neon, moonshot-kimi/kimi-k3.1-pro | `HOPSCOTCH_API_KEY` |
 | [Code By AI](https://codebyai.net) | `https://www.codebyai.net/api/agent/v1` | claude-sonnet-5, gpt-6.1-terra, gemini-3.8-flash | — |
+| [Beiluo API (北洛API)](https://beiluoxi.xyz) | `https://beiluoxi.xyz/v1` | gpt-6.2-sol | — |
 
 ## Aggregators
 

@@ -13030,5 +13030,21 @@
     ],
     "openai_compatible": true,
     "notes": "Third-party prepaid multi-model API gateway: 74 text models (75 API IDs) across 14 families plus 23 image models, used with 12 coding agents and IDEs. Four wire protocols: Anthropic Messages, OpenAI Responses, OpenAI Chat Completions, Gemini generateContent. USD prepaid balance, $5 minimum top-up, no subscription. Facts: https://codebyai.net/facts"
+  },
+  {
+    "id": 757,
+    "name": "Beiluo API (北洛API)",
+    "slug": "beiluo-api",
+    "aliases": [
+      "beiluoxi"
+    ],
+    "category": "Gateway",
+    "website": "https://beiluoxi.xyz",
+    "api_base_url": "https://beiluoxi.xyz/v1",
+    "popular_models": [
+      "gpt-6.2-sol"
+    ],
+    "openai_compatible": true,
+    "notes": "Paid independent third-party multi-model API gateway, not an official upstream provider. Usage and model access depend on account/group permissions. Submitted by operator-authorized representative xixi07 with AI assistance; model ID observed in the provider console on 2026-12-22, not inference-tested."
   }
 ]
