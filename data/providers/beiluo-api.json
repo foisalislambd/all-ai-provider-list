@@ -1,0 +1,15 @@
+{
+  "name": "Beiluo API (北洛API)",
+  "slug": "beiluo-api",
+  "aliases": [
+    "beiluoxi"
+  ],
+  "category": "Gateway",
+  "website": "https://beiluoxi.xyz",
+  "api_base_url": "https://beiluoxi.xyz/v1",
+  "openai_compatible": true,
+  "notes": "Paid independent third-party multi-model API gateway, not an official upstream provider. Usage and model access depend on account/group permissions. Submitted by operator-authorized representative xixi07 with AI assistance; model ID observed in the provider console on 2026-12-22, not inference-tested.",
+  "popular_models": [
+    "gpt-6.2-sol"
+  ]
+}
