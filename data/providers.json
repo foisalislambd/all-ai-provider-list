@@ -12959,11 +12959,15 @@
     "api_base_url": "https://api.antirefusal.com/v1",
     "popular_models": [
       "deepseek-v4.1-flash-uncensored",
-      "deepseek-v4.1-flash-1214"
+      "deepseek-v4.1-flash-1214",
+      "qwen4-35b-uncensored",
+      "glm-5.3-flash-uncensored",
+      "kimi-k3.1-pro-uncensored",
+      "kimi-k3.1-pro"
     ],
     "env_variable": "ANTI_REFUSAL_API_KEY",
     "openai_compatible": true,
-    "notes": "Prepaid Chat Completions for individuals using DeepSeek V4.1 Flash 1214 (Original or Abliterated). A partner processes every Original request and may retain conversations. Model IDs, rates and processing: https://antirefusal.com/models.json"
+    "notes": "Prepaid Chat Completions for individuals 18 or older: DeepSeek V4.1 Flash 1214, Qwen4 35B and GLM 5.3 Flash (reduced-refusal only) and Kimi K3.1 Pro. A partner processes every Original request and may retain conversations. For reduced-refusal models the AI provider requires zero retention and may use partners at peak times. Model IDs, rates and processing: https://antirefusal.com/models.json"
   },
   {
     "id": 753,

@@ -10366,7 +10366,11 @@
     ],
     "antirefusal": [
       "deepseek-v4.1-flash-uncensored",
-      "deepseek-v4.1-flash-1214"
+      "deepseek-v4.1-flash-1214",
+      "qwen4-35b-uncensored",
+      "glm-5.3-flash-uncensored",
+      "kimi-k3.1-pro-uncensored",
+      "kimi-k3.1-pro"
     ],
     "sendapi": [
       "gpt-6.3-astra",

@@ -1,6 +1,6 @@
 # All AI providers
 
-**758 providers** · 9,368 model IDs · API URLs, env vars, and model names in one place.
+**758 providers** · 9,372 model IDs · API URLs, env vars, and model names in one place.
 
 Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-24.
 
@@ -1194,7 +1194,7 @@ Task-specific APIs that do not fit the groups above.
 | [Vispark](https://lab.vispark.in) | `https://api.lab.vispark.in/v1` | vispark/vision-large, vispark/vision-medium, vispark/vision-small | `VISPARK_LAB_API_KEY` |
 | [Xpersona](https://xpersona.co) | `https://www.xpersona.co/v1` | xpersona-frieren-coder, gpt-5.4-mini, gpt-5.5 | `XPERSONA_API_KEY` |
 | [Zeldoc](https://zeldoc.ai) | `https://api.zeldoc.ai/v1` | zdev | `ZELDOC_API_KEY` |
-| [Anti-Refusal](https://antirefusal.com/en/) | `https://api.antirefusal.com/v1` | deepseek-v4.1-flash-uncensored, deepseek-v4.1-flash-1214 | `ANTI_REFUSAL_API_KEY` |
+| [Anti-Refusal](https://antirefusal.com/en/) | `https://api.antirefusal.com/v1` | deepseek-v4.1-flash-uncensored, deepseek-v4.1-flash-1214, qwen4-35b-uncensored | `ANTI_REFUSAL_API_KEY` |
 | [Seele AI](https://www.seeles.ai/) | `https://openapi.seeles.ai` | Seele02-flash, Seele02-pro | — |
 
 ## Local and self-hosted
