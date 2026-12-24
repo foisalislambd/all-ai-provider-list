@@ -1,0 +1,100 @@
+{
+  "name": "sendapi",
+  "slug": "sendapi",
+  "aliases": [
+    "sendapi.top"
+  ],
+  "category": "Gateway",
+  "website": "https://sendapi.top",
+  "api_base_url": "https://sendapi.top/v1",
+  "popular_models": [
+    "gpt-6.3-astra",
+    "claude-opus-5-5",
+    "gemini-4-carbon"
+  ],
+  "env_variable": "SENDAPI_API_KEY",
+  "openai_compatible": true,
+  "notes": "Multi-model AI API gateway for GPT, Claude and Gemini with real USD balance ($1 = $1), $0.10 free signup credit, and 1:1 USDT top-up with no KYC; works with Claude Code, OpenAI SDK / Codex / Cline / Cursor, Gemini CLI and SillyTavern. Models and prices: https://sendapi.top/model-plaza",
+  "models": [
+    "gpt-6.3-astra",
+    "gpt-6.2-sol",
+    "gpt-6.2-astra",
+    "gpt-6.1-sol",
+    "gpt-6-sol",
+    "gpt-6-astra",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "codex-auto-review",
+    "claude-opus-5-6",
+    "claude-opus-5-5",
+    "claude-opus-5",
+    "claude-sonnet-5-6",
+    "claude-sonnet-5-5",
+    "claude-sonnet-5",
+    "claude-fable-5-2",
+    "claude-fable-5-1",
+    "claude-fable-5",
+    "claude-haiku-5-5",
+    "claude-opus-4-8",
+    "claude-opus-4-7",
+    "claude-opus-4-6",
+    "claude-opus-4-5",
+    "claude-sonnet-4-6",
+    "claude-sonnet-4-5",
+    "claude-haiku-4-5",
+    "gemini-4-neon",
+    "gemini-4-carbon",
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash"
+  ]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
