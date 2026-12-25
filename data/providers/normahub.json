@@ -1,7 +1,9 @@
 {
   "name": "Norma (NormaHub)",
   "slug": "normahub",
-  "aliases": ["NormaHub", "Norma"],
+  "aliases": [
+    "Norma"
+  ],
   "category": "Gateway",
   "website": "https://normahub.cc",
   "api_base_url": "https://api.normahub.cc/v1",

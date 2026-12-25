@@ -1,11 +1,13 @@
 {
   "name": "伍六七API",
   "slug": "vooqi",
-  "aliases": ["Vooqi"],
+  "aliases": [],
   "category": "Gateway",
   "website": "https://vooqi.xyz/",
   "api_base_url": "https://vooqi.xyz/v1",
-  "popular_models": ["gpt-image-2"],
+  "popular_models": [
+    "gpt-image-2"
+  ],
   "openai_compatible": true,
   "notes": "Multi-model API gateway. Public documentation: https://vooqi.xyz/docs/ . Model catalog and pricing: https://vooqi.xyz/model-plaza?embedded=1 ."
 }
