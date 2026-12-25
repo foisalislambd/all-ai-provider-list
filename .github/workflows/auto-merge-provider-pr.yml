@@ -4,9 +4,14 @@ name: Auto-merge provider PR
 # Never checks out or executes the pull request's code (forks included).
 # File allowlist and authorship come from the GitHub API; merge is gated on
 # the validate check for the exact head SHA.
+#
+# "MCP server CI" also triggers this workflow: the merge script refuses to
+# merge while any other check on the head SHA is pending or failed, and
+# mcp-ci runs on data/** PRs, so its completion must re-run the evaluation
+# if it finishes after the validate check.
 on:
   workflow_run:
-    workflows: ["Check provider PR"]
+    workflows: ["Check provider PR", "MCP server CI"]
     types: [completed]
 
 permissions:
@@ -14,6 +19,14 @@ permissions:
   pull-requests: write
   actions: write
   checks: read
+
+# One evaluation at a time per head SHA, so duplicate workflow_run events
+# cannot race each other into double merges/comments. Keyed by SHA rather
+# than global: a single global group would cancel queued evaluations for
+# other PRs (only the newest pending run survives a concurrency group).
+concurrency:
+  group: auto-merge-provider-pr-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
 
 jobs:
   auto-merge:
@@ -24,6 +37,8 @@ jobs:
     steps:
       - name: Check out default branch only
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
         # workflow_run already starts from the default branch. Do not pass the
         # PR ref or head SHA; this checkout is only for scripts/ on main.
 

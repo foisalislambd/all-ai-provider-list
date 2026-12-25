@@ -7,13 +7,27 @@ permissions:
   contents: read
 
 jobs:
+  # Job id/name stays "validate": scripts/auto_merge_provider_pr.sh looks
+  # for a check run with exactly this name from the github-actions app.
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out
+      # The validator runs from the BASE branch against the PR's data, so
+      # a PR cannot weaken (or replace) the script that checks it. Changes
+      # to scripts/validate.py itself only take effect after they merge.
+      - name: Check out base branch (validator)
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - name: Check out pull request (data under test)
+        uses: actions/checkout@v4
+        with:
+          path: pr
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -21,4 +35,13 @@ jobs:
           python-version: "3.12"
 
       - name: Validate provider files and PR paths
-        run: python scripts/validate.py --diff-base "${{ github.event.pull_request.base.sha }}"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if python base/scripts/validate.py --help | grep -q -- '--root'; then
+            python base/scripts/validate.py --root pr --diff-base "$BASE_SHA"
+          else
+            # Base branch predates --root (bootstrap): run the base
+            # validator from inside the PR checkout instead.
+            cd pr && python ../base/scripts/validate.py --diff-base "$BASE_SHA"
+          fi
