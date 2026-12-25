@@ -13069,5 +13069,19 @@
     "env_variable": "SENDAPI_API_KEY",
     "openai_compatible": true,
     "notes": "Multi-model AI API gateway for GPT, Claude and Gemini with real USD balance ($1 = $1), $0.10 free signup credit, and 1:1 USDT top-up with no KYC; works with Claude Code, OpenAI SDK / Codex / Cline / Cursor, Gemini CLI and SillyTavern. Models and prices: https://sendapi.top/model-plaza"
+  },
+  {
+    "id": 759,
+    "name": "I Code Easy",
+    "slug": "icodeeasy",
+    "category": "Gateway",
+    "website": "https://icodeeasy.ai",
+    "api_base_url": "https://api.icodeeasy.ai/v1",
+    "popular_models": [
+      "k3.1-pro"
+    ],
+    "env_variable": "ICODEEASY_API_KEY",
+    "openai_compatible": true,
+    "notes": "Paid multi-provider gateway with OpenAI-compatible Chat Completions. Prices vary by model and are listed in CNY."
   }
 ]

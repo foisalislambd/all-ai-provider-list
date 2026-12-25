@@ -1,8 +1,8 @@
 # All AI providers
 
-**758 providers** · 9,372 model IDs · API URLs, env vars, and model names in one place.
+**759 providers** · 9,373 model IDs · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-24.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-25.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -409,7 +409,7 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 234 |
+| [Gateways and routers](#gateways-and-routers) | 235 |
 | [Aggregators](#aggregators) | 33 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 33 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **758** |
+| **Total** | **759** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -937,6 +937,7 @@ One key, many upstream providers.
 | [Code By AI](https://codebyai.net) | `https://www.codebyai.net/api/agent/v1` | claude-sonnet-5, gpt-6.1-terra, gemini-3.8-flash | — |
 | [Beiluo API (北洛API)](https://beiluoxi.xyz) | `https://beiluoxi.xyz/v1` | gpt-6.2-sol | — |
 | [sendapi](https://sendapi.top) | `https://sendapi.top/v1` | gpt-6.3-astra, claude-opus-5-5, gemini-4-carbon | `SENDAPI_API_KEY` |
+| [I Code Easy](https://icodeeasy.ai) | `https://api.icodeeasy.ai/v1` | k3.1-pro | `ICODEEASY_API_KEY` |
 
 ## Aggregators
 
