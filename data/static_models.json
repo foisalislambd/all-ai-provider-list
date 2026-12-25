@@ -1697,9 +1697,6 @@
       "llama-4-maverick",
       "nemotron-3-super-120b"
     ],
-    "openference-api": [
-      "GLM-5.2"
-    ],
     "nvidia-nim": [
       "moonshotai/kimi-k3",
       "deepseek-ai/deepseek-v4-pro-0813",
