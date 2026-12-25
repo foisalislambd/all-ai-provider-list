@@ -1,6 +1,6 @@
 # Contributing
 
-The source of truth for a provider is one file: `data/providers/<slug>.json`. A pull request that only adds those files, or edits a file you originally added, and that passes the **Check provider PR** workflow, is squash-merged by **Auto-merge provider PR**. Nothing else is auto-merged. Coding agents should follow [`AGENTS.md`](AGENTS.md). [`docs/contributing.md`](docs/contributing.md) is the same guide (CI error text links there).
+The source of truth for a provider is one file: `data/providers/<slug>.json`. A pull request that only adds those files, or edits a file you originally added, and that passes the **Check provider PR** workflow, is squash-merged by **Auto-merge provider PR**. Nothing else is auto-merged. Coding agents should follow [`AGENTS.md`](AGENTS.md). [`docs/contributing.md`](docs/contributing.md) is a short pointer page to this guide (CI error text and the README link there); this file is the canonical, full version.
 
 `README.md`, `data/providers.json`, `data/static_models.json`, `data/models.json`, and `data/id_map.json` are generated on `main` after merge. Do not edit them, and do not put an `id` in the provider file. The slug is the identifier. The catalog build assigns the next numeric id (`max + 1`, new slugs in sorted order). In the README the provider is appended to the end of its category table.
 

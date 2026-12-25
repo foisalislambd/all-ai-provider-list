@@ -12,7 +12,7 @@
   ],
   "env_variable": null,
   "openai_compatible": true,
-  "notes": "Free plan: 3-day trial with open-source models — no credit card required; Sign in with your Openference account to route requests through api.openference.com. An active plan is required for inference — OAuth may authenticate but return 402 without one.",
+  "notes": "Free plan: 3-day trial with open-source models — no credit card required; Sign in with your Openference account to route requests through api.openference.com. An active plan is required for inference — OAuth may authenticate but return 402 without one. API-key access uses the OPENFERENCE_API_KEY environment variable (see the former openference-api entry, removed as a duplicate of this provider).",
   "models": [
     "GLM-5.2"
   ]

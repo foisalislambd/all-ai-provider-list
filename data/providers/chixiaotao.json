@@ -1,0 +1,13 @@
+{
+  "name": "ChiXiaoTao API",
+  "slug": "chixiaotao",
+  "aliases": [
+    "恶小梦 API"
+  ],
+  "category": "Gateway",
+  "website": "https://api.chixiaotao.cn",
+  "api_base_url": "https://api.chixiaotao.cn/v1",
+  "env_variable": "CHIXIAOTAO_API_KEY",
+  "openai_compatible": true,
+  "notes": "OpenAI-compatible multi-model gateway (New API) with USDT, Alipay and WeChat Pay top-up and a live integrity monitor at /truth."
+}

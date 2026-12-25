@@ -8,5 +8,5 @@
   "popular_models": [],
   "env_variable": null,
   "openai_compatible": false,
-  "notes": "Import your Antigravity CLI (`agy`) login (paste/upload its token file), auto-detect a local CLI login, or sign in with Google. Shares the Antigravity backend (incl. Claude models)."
+  "notes": "CLI surface of Antigravity (see the antigravity entry for the product/IDE sign-in). Import your Antigravity CLI (`agy`) login (paste/upload its token file), auto-detect a local CLI login, or sign in with Google. Shares the Antigravity backend (incl. Claude models)."
 }

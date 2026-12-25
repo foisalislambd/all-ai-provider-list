@@ -42,3 +42,8 @@ desktop.ini
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Node
+node_modules/
+coverage/
+*.tgz
