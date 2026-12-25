@@ -4,8 +4,8 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Catalog } from "../src/catalog.js";
-import { CatalogStore, defaultSnapshotDir } from "../src/data.js";
-import { clientSnippets, envLines } from "../src/snippets.js";
+import { CatalogStore, defaultSnapshotDir, parseRaw } from "../src/data.js";
+import { clientSnippets, envLines, envVarFor } from "../src/snippets.js";
 import { recommend } from "../src/recommend.js";
 import { checkEndpoint } from "../src/endpoint.js";
 import { clientConfig, CLIENTS } from "../src/clients.js";
@@ -178,17 +178,18 @@ describe("recommend", () => {
 
 describe("check_endpoint", () => {
   it("never leaks the key and sends it as a bearer token", async () => {
-    process.env.TEST_FAKE_KEY = "sk-test-SECRET-1234567890";
+    const prevGroqKey = process.env.GROQ_API_KEY;
+    process.env.GROQ_API_KEY = "sk-test-SECRET-1234567890";
     let seen: Record<string, string> = {};
     const fakeFetch = (async (_url: string, init: { headers: Record<string, string> }) => {
       seen = init.headers;
       return new Response(JSON.stringify({ error: "bad key sk-test-SECRET-1234567890" }), { status: 500 });
     }) as unknown as typeof fetch;
-    const r = await checkEndpoint(catalog.resolve("groq")!, { keyEnv: "TEST_FAKE_KEY", fetchImpl: fakeFetch });
+    const r = await checkEndpoint(catalog.resolve("groq")!, { keyEnv: "GROQ_API_KEY", fetchImpl: fakeFetch });
     expect(seen.authorization).toBe("Bearer sk-test-SECRET-1234567890");
     expect(JSON.stringify(r)).not.toContain("SECRET");
     expect(r.key_present).toBe(true);
-    delete process.env.TEST_FAKE_KEY;
+    if (prevGroqKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = prevGroqKey;
   });
 
   it("parses model lists and reports timeouts", async () => {
@@ -222,5 +223,202 @@ describe("package", () => {
     expect(clientConfig("vscode")).toContain('"servers"');
     expect(clientConfig("codex")).toContain("[mcp_servers.ai-providers]");
     expect(clientConfig("nope")).toBeNull();
+  });
+});
+
+describe("audit fixes: check_endpoint key_env", () => {
+  it("rejects key_env naming any variable other than the provider's own", async () => {
+    process.env.AWS_SECRET_ACCESS_KEY = "should-never-be-sent";
+    let fetched = false;
+    const fakeFetch = (async () => {
+      fetched = true;
+      return new Response("{}", { status: 200 });
+    }) as unknown as typeof fetch;
+    await expect(
+      checkEndpoint(catalog.resolve("groq")!, { keyEnv: "AWS_SECRET_ACCESS_KEY", fetchImpl: fakeFetch }),
+    ).rejects.toThrow(/must be the provider's own env var \(GROQ_API_KEY/);
+    expect(fetched).toBe(false);
+    delete process.env.AWS_SECRET_ACCESS_KEY;
+  });
+
+  it("sends no key for a provider with no catalog env var, and rejects key_env", async () => {
+    const noKey = catalog.providers.find((p) => !p.env_variable && p.has_base_url && !p.base_url_has_placeholders)!;
+    let seen: Record<string, string> = {};
+    const fakeFetch = (async (_url: string, init: { headers: Record<string, string> }) => {
+      seen = init.headers;
+      return new Response(JSON.stringify({ data: [] }), { status: 200 });
+    }) as unknown as typeof fetch;
+    const r = await checkEndpoint(noKey, { fetchImpl: fakeFetch });
+    expect(seen.authorization).toBeUndefined();
+    expect(r.key_env_var).toBeNull();
+    await expect(checkEndpoint(noKey, { keyEnv: "HOME", fetchImpl: fakeFetch })).rejects.toThrow(/no API key env var/);
+  });
+
+  it("redacts the key from sample models and redirect locations, and caps the body", async () => {
+    const prev = process.env.GROQ_API_KEY;
+    process.env.GROQ_API_KEY = "sk-test-SECRET-1234567890";
+    try {
+      const groq = catalog.resolve("groq")!;
+      const sampleFetch = (async () =>
+        new Response(JSON.stringify({ data: [{ id: "sk-test-SECRET-1234567890" }] }), { status: 200 })) as unknown as typeof fetch;
+      const r1 = await checkEndpoint(groq, { fetchImpl: sampleFetch });
+      expect(JSON.stringify(r1)).not.toContain("SECRET");
+
+      const redirectFetch = (async () =>
+        new Response("", { status: 302, headers: { location: "https://x.example/?k=sk-test-SECRET-1234567890" } })) as unknown as typeof fetch;
+      const r2 = await checkEndpoint(groq, { fetchImpl: redirectFetch });
+      expect(JSON.stringify(r2)).not.toContain("SECRET");
+      expect(r2.hint).toContain("***");
+
+      const bigFetch = (async () =>
+        new Response("x".repeat(3_000_000), { status: 200 })) as unknown as typeof fetch;
+      const r3 = await checkEndpoint(groq, { useKey: false, fetchImpl: bigFetch });
+      expect(r3.ok).toBe(true);
+      expect(r3.hint).toMatch(/not JSON/);
+    } finally {
+      if (prev === undefined) delete process.env.GROQ_API_KEY;
+      else process.env.GROQ_API_KEY = prev;
+    }
+  });
+});
+
+describe("audit fixes: snippet injection", () => {
+  it("escapes malicious prompt/model/base URL and derives a valid env name", () => {
+    const evil = {
+      ...catalog.resolve("groq")!,
+      slug: "9router",
+      name: "Evil\nProvider",
+      env_variable: 'BAD"; rm -rf / #',
+      api_base_url: 'https://example.com/v1";evil()//',
+      has_base_url: true,
+      base_url_has_placeholders: false,
+      models: [],
+      popular_models: [],
+    };
+    expect(envVarFor(evil)).toBe("PROVIDER_9ROUTER_API_KEY");
+    const r = clientSnippets(evil, {
+      model: 'm";\nevil()',
+      prompt: "hi'; $(rm -rf /)\nnext \"line\"",
+    });
+    expect(r.env_variable).toBe("PROVIDER_9ROUTER_API_KEY");
+    const py = r.snippets["python-openai"]!.code;
+    expect(py).toContain('os.environ.get("PROVIDER_9ROUTER_API_KEY", "not-needed")');
+    expect(py).not.toContain('\nevil()');
+    expect(py).toContain('\\n'); // newline is escaped inside the literal
+    const js = r.snippets["node-openai"]!.code;
+    expect(js).toContain("process.env.PROVIDER_9ROUTER_API_KEY");
+    expect(js).not.toContain('\nevil()');
+    const curl = r.snippets.curl!.code;
+    expect(curl).toContain("'\\''"); // single quote in the JSON body is shell-escaped
+    expect(curl).not.toContain("$(rm -rf /)\nnext"); // no raw breakout line
+    for (const snippet of Object.values(r.snippets)) {
+      expect(snippet!.code).not.toContain('BAD"; rm');
+    }
+    expect(r.env.shell).not.toContain('BAD"; rm');
+    expect(r.env.shell.split("\n")[0]).toContain("Evil Provider"); // header stays one line
+  });
+
+  it("only includes the Anthropic python snippet for Python languages", () => {
+    const anthropic = catalog.resolve("anthropic")!;
+    const curlOnly = clientSnippets(anthropic, { languages: ["curl"] });
+    expect(curlOnly.snippets["python-anthropic"]).toBeUndefined();
+    expect(curlOnly.snippets.curl!.code).toContain("anthropic-version: 2023-06-01");
+    const py = clientSnippets(anthropic, { languages: ["python-anthropic"] });
+    expect(Object.keys(py.snippets)).toEqual(["python-anthropic"]);
+  });
+
+  it("dedupes providers in env lines and quotes placeholders", () => {
+    const groq = catalog.resolve("groq")!;
+    const e = envLines([groq, groq], { placeholder: 'a"; $(evil)' });
+    expect(e.dotenv.match(/GROQ_API_KEY=/g)).toHaveLength(1);
+    expect(e.shell).toContain('export GROQ_API_KEY="a\\"; \\$(evil)"');
+  });
+});
+
+describe("audit fixes: malformed catalog", () => {
+  it("coerces bad fields and skips unusable entries", () => {
+    const raw = parseRaw(
+      [
+        { id: "x", name: "Good", slug: "good", aliases: "nope", popular_models: [1, "m1", null], category: 42, env_variable: 7, openai_compatible: "yes", website: null },
+        { name: "", slug: "noname" },
+        "garbage",
+        null,
+        { name: "Also Good", slug: "also-good", aliases: ["ag", 3], category: "Gateway", openai_compatible: true },
+      ],
+      { providers: { good: ["a", 2, "b"], bad: "nope" } },
+      { updated_at: 5, providers: { good: { models: ["x", null, "y"], source: 9 }, junk: "no" } },
+    );
+    expect(raw.providers.map((p) => p.slug)).toEqual(["good", "also-good"]);
+    expect(raw.providers[0].aliases).toEqual([]);
+    expect(raw.providers[0].popular_models).toEqual(["m1"]);
+    expect(raw.providers[0].category).toBe("Specialized");
+    expect(raw.providers[0].env_variable).toBeNull();
+    expect(raw.providers[0].openai_compatible).toBe(false);
+    expect(raw.staticModels).toEqual({ good: ["a", "b"], bad: [] });
+    expect(raw.liveModels.good.models).toEqual(["x", "y"]);
+    expect(raw.liveModels.junk).toBeUndefined();
+    expect(raw.modelsUpdatedAt).toBeNull();
+    const cat = new Catalog(raw, { source: "remote", origin: "test", loaded_at: "", warnings: [] });
+    expect(cat.resolve("ag")?.slug).toBe("also-good");
+    expect(cat.resolve("good")?.models).toEqual(expect.arrayContaining(["x", "a", "m1"]));
+  });
+
+  it("throws when no provider entry is usable (so the snapshot fallback engages)", () => {
+    expect(() => parseRaw([{ name: 1 }], null, null)).toThrow(/no usable/);
+    expect(() => parseRaw("nope", null, null)).toThrow(/must be a JSON array/);
+  });
+
+  it("rejects an invalid ttl", () => {
+    expect(() => new CatalogStore({ ttlSeconds: -1 })).toThrow(/ttlSeconds/);
+    expect(() => new CatalogStore({ ttlSeconds: Number.NaN })).toThrow(/ttlSeconds/);
+  });
+});
+
+describe("audit fixes: catalog/recommend", () => {
+  function tinyCatalog() {
+    const mk = (id: number, slug: string, extra: Record<string, unknown> = {}) => ({
+      id, name: slug, slug, category: "Gateway", website: "", api_base_url: "https://example.com/v1",
+      popular_models: [], env_variable: null, openai_compatible: true, notes: "", ...extra,
+    });
+    return new Catalog(
+      parseRaw(
+        [
+          mk(1, "cafe-provider", { name: "Café" }),
+          mk(2, "other", { name: "Other", aliases: ["cafe"] }),
+          mk(3, "paid", { name: "Paid", notes: "paid only", env_variable: "PAID_API_KEY" }),
+          mk(4, "freebie", { name: "Freebie", notes: "free tier available" }),
+        ],
+        null,
+        null,
+      ),
+      { source: "local", origin: "test", loaded_at: "", warnings: [] },
+    );
+  }
+
+  it("exact alias wins over a squashed non-ASCII name", () => {
+    const cat = tinyCatalog();
+    expect(cat.resolve("cafe")?.slug).toBe("other");
+    expect(cat.resolve("café")?.slug).toBe("cafe-provider");
+  });
+
+  it("explicit false filters actually filter in recommend", () => {
+    const cat = tinyCatalog();
+    const noFree = recommend(cat, { need: "gateway", free_tier: false });
+    expect(noFree.recommendations.map((r) => r.slug)).not.toContain("freebie");
+    const needsKey = recommend(cat, { need: "gateway", no_key: false });
+    expect(needsKey.recommendations.map((r) => r.slug)).toEqual(["paid"]);
+    const notOa = recommend(catalog, { need: "gateway", openai_compatible: false });
+    expect(notOa.recommendations.every((r) => !r.openai_compatible)).toBe(true);
+  });
+
+  it("serves_model is not truncated to the first 50 model hits", () => {
+    const providers = Array.from({ length: 80 }, (_, i) => ({
+      id: i + 1, name: `P${i}`, slug: `p${i}`, category: "Gateway", website: "",
+      api_base_url: "https://example.com/v1", popular_models: [`shared-model-${String(i).padStart(3, "0")}`],
+      env_variable: null, openai_compatible: true, notes: "",
+    }));
+    const cat = new Catalog(parseRaw(providers, null, null), { source: "local", origin: "test", loaded_at: "", warnings: [] });
+    const hits = cat.filter(cat.providers, { serves_model: "shared-model" });
+    expect(hits).toHaveLength(80);
   });
 });

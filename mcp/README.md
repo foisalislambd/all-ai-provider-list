@@ -246,7 +246,7 @@ Client config (stdio):
 }
 ```
 
-Streamable HTTP instead: `docker run --rm -p 3333:3333 all-ai-provider-list-mcp --http --host 0.0.0.0`, then point the client at `http://127.0.0.1:3333/mcp`.
+Streamable HTTP instead: `docker run --rm -p 3333:3333 -e MCP_HTTP_TOKEN=change-me-to-a-secret all-ai-provider-list-mcp --http --host 0.0.0.0`, then point the client at `http://127.0.0.1:3333/mcp` with an `Authorization: Bearer <token>` header. Binding a non-loopback address without `MCP_HTTP_TOKEN` is refused.
 </details>
 
 <details>
@@ -270,7 +270,7 @@ npx -y all-ai-provider-list-mcp --http --port 3333
 # MCP endpoint: http://127.0.0.1:3333/mcp   health: http://127.0.0.1:3333/health
 ```
 
-For clients that take a URL: `{"mcpServers": {"ai-providers": {"url": "http://127.0.0.1:3333/mcp"}}}`. Set `MCP_HTTP_TOKEN` to require `Authorization: Bearer <token>`.
+For clients that take a URL: `{"mcpServers": {"ai-providers": {"url": "http://127.0.0.1:3333/mcp"}}}`. Set `MCP_HTTP_TOKEN` to require `Authorization: Bearer <token>`; it is required when binding a non-loopback address (`--host 0.0.0.0`, or `$HOST`). DNS-rebinding protection is on: only loopback `Host`/`Origin` values are accepted by default, plus the bind address. Behind a domain or reverse proxy, opt in with `MCP_ALLOWED_HOSTS=mcp.example.com` and `MCP_ALLOWED_ORIGINS=https://app.example.com`.
 </details>
 
 ## Tools
@@ -289,7 +289,7 @@ For clients that take a URL: `{"mcpServers": {"ai-providers": {"url": "http://12
 | `recommend_providers` | Ranked picks from plain-language needs like "openai-compatible gateway", "local", "image", "region EU", "cheap fast llama-3.3-70b". |
 | `catalog_stats` | Totals, regions, top providers, most widely served models, newest additions, data source. |
 | `refresh_catalog` | Re-download the latest catalog now, skipping the cache. |
-| `check_endpoint` | Live `GET {base_url}/models` with a timeout. The key is read from the provider's env var and never logged or returned. |
+| `check_endpoint` | Live `GET {base_url}/models` with a timeout. Only the provider's own catalog env var is read and sent; `key_env` naming any other variable is rejected. Keys are never logged or returned. |
 
 Resources: `provider://{slug}`, `catalog://stats`, `catalog://categories`, `catalog://providers`. Prompts: `pick-provider`, `setup-provider`, `compare-providers`, `find-model`.
 
@@ -300,10 +300,13 @@ Resources: `provider://{slug}`, `catalog://stats`, `catalog://categories`, `cata
 | `LLM_PROVIDERS_DATA_URL` | `https://raw.githubusercontent.com/foisalislambd/all-ai-provider-list/main/data` | Where to fetch `providers.json`, `static_models.json`, `models.json` (e.g. a fork). |
 | `LLM_PROVIDERS_DATA_DIR` | — | Read the catalog from a local folder instead, e.g. this repo's `data/`. |
 | `LLM_PROVIDERS_OFFLINE` | `0` | `1` = only use the bundled snapshot, no network. |
-| `LLM_PROVIDERS_CACHE_TTL` | `3600` | Seconds before the in-memory and disk cache is refreshed. |
+| `LLM_PROVIDERS_CACHE_TTL` | `3600` | Seconds before the in-memory and disk cache is refreshed. `0` disables caching. |
 | `LLM_PROVIDERS_CACHE_DIR` | `~/.cache/all-ai-provider-list-mcp` | Disk cache folder. `off` disables it. |
 | `LLM_PROVIDERS_FETCH_TIMEOUT_MS` | `10000` | Timeout for catalog downloads. |
-| `MCP_HTTP_TOKEN` | — | With `--http`, require this bearer token. |
+| `HOST` / `PORT` | `127.0.0.1` / `3333` | HTTP bind address/port defaults (same as `--host`/`--port`). |
+| `MCP_HTTP_TOKEN` | — | With `--http`, require this bearer token. Required for non-loopback binds. |
+| `MCP_ALLOWED_HOSTS` | — | Extra comma-separated `Host` header values allowed in `--http` mode. |
+| `MCP_ALLOWED_ORIGINS` | — | Extra comma-separated `Origin` values allowed in `--http` mode. |
 | `<PROVIDER>_API_KEY` | — | Optional, only for `check_endpoint`, e.g. `GROQ_API_KEY`. Pass it in the client config's `env` block. |
 
 Load order: `LLM_PROVIDERS_DATA_DIR`, then the fresh cache, then GitHub `main`, then the stale disk cache, then the bundled snapshot.

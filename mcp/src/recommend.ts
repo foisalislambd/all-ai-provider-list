@@ -111,7 +111,7 @@ const QUALITY = new Set(["openai", "anthropic", "google-ai-studio", "xai", "deep
 export function recommend(catalog: Catalog, input: RecommendInput) {
   const needs = parseNeeds(input, catalog);
   const limit = Math.min(Math.max(input.limit ?? 8, 1), 50);
-  const modelHits = needs.model ? catalog.searchModels(needs.model, { limit: 40 }) : [];
+  const modelHits = needs.model ? catalog.searchModels(needs.model, { limit: Number.MAX_SAFE_INTEGER }) : [];
   const modelServers = new Map<string, string[]>();
   for (const h of modelHits) for (const p of h.providers) {
     const list = modelServers.get(p.slug) ?? [];
@@ -124,12 +124,13 @@ export function recommend(catalog: Catalog, input: RecommendInput) {
     if (p.category === "Web Cookie") continue; // unofficial adapters are never recommended
     const reasons: string[] = [];
     let score = 0;
-    // Hard filters
-    if (needs.openai_compatible === true && !p.openai_compatible) continue;
-    if (needs.local === true && !p.local) continue;
-    if (needs.local === false && p.local) continue;
+    // Hard filters (explicit false values filter too, not just true)
+    if (needs.openai_compatible !== undefined && p.openai_compatible !== needs.openai_compatible) continue;
+    if (needs.local !== undefined && p.local !== needs.local) continue;
+    if (input.free_tier !== undefined && p.free_tier !== input.free_tier) continue; // explicit only; "free" in text stays a soft preference (heuristic)
     if (needs.region && !p.regions.includes(needs.region)) continue;
-    if (needs.no_key && p.requires_key) continue;
+    if (needs.no_key === true && p.requires_key) continue;
+    if (needs.no_key === false && !p.requires_key) continue;
     if (needs.model && modelHits.length && !modelServers.has(p.slug)) continue;
     if (input.category && !categoryMatches(p.category, input.category)) continue;
 
@@ -144,10 +145,11 @@ export function recommend(catalog: Catalog, input: RecommendInput) {
     }
     if (needs.region) reasons.push(`region ${needs.region}`);
     if (needs.openai_compatible) reasons.push("OpenAI-compatible");
-    if (needs.free_tier) {
+    if (needs.free_tier === true) {
       if (p.free_tier) { score += 12; reasons.push("free tier / free models mentioned"); }
       else score -= 5;
     }
+    if (needs.free_tier === false) reasons.push("no free tier mentioned");
     if (needs.cheap && CHEAP.has(p.slug)) { score += 10; reasons.push("known for low prices"); }
     if (needs.fast && (FAST.has(p.slug) || /fast|latency|speed|lpu|wafer/i.test(p.notes))) { score += 10; reasons.push("known for speed"); }
     if (needs.quality && (QUALITY.has(p.slug) || p.category === "Frontier")) { score += 10; reasons.push("frontier-quality models"); }
@@ -159,7 +161,7 @@ export function recommend(catalog: Catalog, input: RecommendInput) {
     if (p.openai_compatible) score += 3;
     if (WELL_KNOWN.has(p.slug)) { score += 8; }
     score += Math.min(6, Math.log2(1 + p.models.length));
-    if (!needs.categories.length && !needs.model && !needs.region && !needs.local && !needs.free_tier && !needs.no_key && !needs.openai_compatible && kw === 0) continue;
+    if (!needs.categories.length && !needs.model && !needs.region && needs.local === undefined && needs.free_tier === undefined && needs.no_key === undefined && needs.openai_compatible === undefined && kw === 0) continue;
     results.push({ provider: p, score: Math.round(score * 10) / 10, reasons });
   }
   results.sort((a, b) => b.score - a.score || a.provider.id - b.provider.id);

@@ -11,6 +11,14 @@
   },
   "main": "dist/server.js",
   "types": "dist/server.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js",
+      "default": "./dist/server.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "dist",
     "snapshot",
@@ -26,10 +34,12 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && vitest run",
     "test:unit": "vitest run test/unit.test.ts",
+    "presmoke": "npm run build",
     "smoke": "node test/smoke.mjs",
     "start": "node dist/index.js",
     "start:http": "node dist/index.js --http",
-    "inspector": "npx -y @modelcontextprotocol/inspector node dist/index.js",
+    "preinspector": "npm run build",
+    "inspector": "npx -y @modelcontextprotocol/inspector@2.20.0 node dist/index.js",
     "prepack": "npm run build"
   },
   "keywords": [

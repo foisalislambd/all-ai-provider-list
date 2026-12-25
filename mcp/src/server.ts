@@ -314,7 +314,8 @@ export function createServer(options: CreateServerOptions = {}): { server: McpSe
     },
     wrap(async (a) => {
       const catalog = await store.get();
-      const list = a.providers.map((q) => need(catalog, q));
+      const list = [...new Map(a.providers.map((q) => need(catalog, q)).map((p) => [p.slug, p])).values()];
+      if (list.length < 2) throw new UserError("compare_providers needs at least 2 distinct providers.");
       const sets = list.map((p) => new Set(p.models));
       const shared = [...sets[0]].filter((m) => sets.every((s) => s.has(m)));
       const rows = list.map((p) => ({
@@ -357,7 +358,7 @@ export function createServer(options: CreateServerOptions = {}): { server: McpSe
     {
       title: "Get client code snippet",
       description:
-        "Ready-to-run code for calling one provider + model: Python openai, Node openai, curl, LangChain (Python & JS), Vercel AI SDK, and LiteLLM (native prefix when supported), plus .env / shell / PowerShell lines. Picks a real model id if none is given.",
+        "Ready-to-run code for calling one provider + model: Python openai, Node openai, curl, LangChain (Python & JS), Vercel AI SDK, and LiteLLM (native prefix when supported), plus .env / shell / PowerShell lines. For Anthropic, a native python-anthropic snippet is included when a Python language is requested. Picks a real model id if none is given.",
       inputSchema: {
         provider: z.string().min(1).describe("Slug, alias, name, or domain."),
         model: z.string().optional().describe("Model id. Defaults to a popular model from the catalog."),
@@ -399,8 +400,9 @@ export function createServer(options: CreateServerOptions = {}): { server: McpSe
       const missing: string[] = [];
       for (const q of a.providers) {
         const p = catalog.resolve(q);
-        if (p) found.push(p);
-        else missing.push(q);
+        if (p) {
+          if (!found.some((f) => f.slug === p.slug)) found.push(p);
+        } else if (!missing.includes(q)) missing.push(q);
       }
       if (!found.length) throw new UserError(`None of the providers were found: ${missing.join(", ")}`);
       const env = envLines(found, { includeBaseUrl: a.include_base_url ?? false });
@@ -469,7 +471,7 @@ export function createServer(options: CreateServerOptions = {}): { server: McpSe
       title: "Refresh catalog",
       description: "Force a re-download of the latest catalog from GitHub main (or reload the local data dir), bypassing the cache. Falls back to the cached or bundled copy if offline.",
       inputSchema: {},
-      annotations: { title: "Refresh catalog", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+      annotations: { title: "Refresh catalog", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     },
     wrap(async () => {
       const before = store.peek();
@@ -488,18 +490,18 @@ export function createServer(options: CreateServerOptions = {}): { server: McpSe
     {
       title: "Check endpoint",
       description:
-        "Live check: GET {base_url}/models for a provider, with a timeout. If the provider's API key env var (or `key_env`) is set in the MCP server's environment, it is sent as a bearer token. Keys are never accepted as arguments, logged, or returned. Reports status, latency, and model count.",
+        "Live check: GET {base_url}/models for a provider, with a timeout. Only the provider's own catalog env var is ever read and sent as a bearer token; `key_env` naming any other variable is rejected (no arbitrary env var can be sent to a provider). Keys are never accepted as arguments, logged, or returned. Reports status, latency, and model count.",
       inputSchema: {
         provider: z.string().min(1).describe("Slug, alias, name, or domain."),
         key_env: z
           .string()
           .regex(/^[A-Za-z_][A-Za-z0-9_]*$/)
           .optional()
-          .describe("Name of the env var holding the key (default: the provider's env_variable)."),
+          .describe("Must equal the provider's own env_variable from the catalog if given; any other name is rejected. Omit to use the provider's env var."),
         use_key: z.boolean().default(true).describe("Set false to test unauthenticated."),
         timeout_ms: z.number().int().min(500).max(30000).default(8000),
       },
-      annotations: { title: "Check endpoint", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+      annotations: { title: "Check endpoint", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     },
     wrap(async (a) => {
       const catalog = await store.get();

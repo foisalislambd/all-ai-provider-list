@@ -12,6 +12,11 @@ export function squash(s: string): string {
   return norm(s).replace(/[^a-z0-9]/g, "");
 }
 
+/** Case-insensitive exact key that keeps accents (unlike norm/squash). */
+function exactKey(s: string): string {
+  return s.trim().toLowerCase().normalize("NFC");
+}
+
 function tokens(s: string): string[] {
   return norm(s).split(/[^a-z0-9.]+/).filter(Boolean);
 }
@@ -105,35 +110,41 @@ function uniq(list: string[]): string[] {
   return out;
 }
 
+function stringList(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
+}
+
 export function buildProvider(raw: RawProvider, data: RawData): Provider {
-  const website = raw.website ?? "";
-  const api = raw.api_base_url ?? "";
+  const website = typeof raw.website === "string" ? raw.website : "";
+  const api = typeof raw.api_base_url === "string" ? raw.api_base_url : "";
   const domains = uniq([hostOf(website), hostOf(api)].filter((x): x is string => !!x));
   const local =
     raw.category === "Local" || /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)/i.test(api);
-  const staticList = data.staticModels[raw.slug] ?? [];
-  const live = data.liveModels[raw.slug];
-  const liveList = live?.models ?? [];
-  const popular = raw.popular_models ?? [];
+  const staticList = stringList(data.staticModels?.[raw.slug]);
+  const live = data.liveModels?.[raw.slug];
+  const liveList = stringList(live?.models);
+  const popular = stringList(raw.popular_models);
   const sources: string[] = [];
   if (staticList.length) sources.push("static_models.json");
   if (liveList.length) sources.push(`models.json${live?.source ? ` (${live.source})` : ""}`);
   if (popular.length) sources.push("popular_models");
   return {
     ...raw,
-    aliases: raw.aliases ?? [],
+    category: typeof raw.category === "string" && raw.category.trim() ? raw.category : "Specialized",
+    aliases: stringList(raw.aliases),
     popular_models: popular,
-    env_variable: raw.env_variable ?? null,
+    env_variable: typeof raw.env_variable === "string" && raw.env_variable ? raw.env_variable : null,
+    openai_compatible: raw.openai_compatible === true,
     website,
     api_base_url: api,
-    notes: raw.notes ?? "",
+    notes: typeof raw.notes === "string" ? raw.notes : "",
     has_base_url: /^https?:\/\//i.test(api) && !api.includes("${"),
     base_url_has_placeholders: /[<{]/.test(api),
     domains,
     regions: deriveRegions(raw, domains, local),
     free_tier: deriveFree(raw),
     local,
-    requires_key: !!raw.env_variable,
+    requires_key: typeof raw.env_variable === "string" && !!raw.env_variable,
     models: uniq([...liveList, ...staticList, ...popular]),
     models_source: sources,
     models_updated_at: live?.updated_at ?? null,
@@ -193,7 +204,11 @@ export interface ModelHit {
 export class Catalog {
   readonly providers: Provider[];
   readonly bySlug = new Map<string, Provider>();
-  private readonly byAlias = new Map<string, Provider>();
+  private readonly byAliasExact = new Map<string, Provider>();
+  private readonly bySlugSquash = new Map<string, Provider>();
+  private readonly byAliasSquash = new Map<string, Provider>();
+  private readonly byNameExact = new Map<string, Provider>();
+  private readonly byNameSquash = new Map<string, Provider>();
   readonly meta: CatalogMeta;
   /** model id -> provider slugs */
   readonly modelIndex = new Map<string, Set<string>>();
@@ -204,9 +219,18 @@ export class Catalog {
       .sort((a, b) => (a.id ?? 0) - (b.id ?? 0));
     for (const p of this.providers) {
       this.bySlug.set(p.slug, p);
-      for (const key of [p.slug, p.name, ...p.aliases]) {
-        const k = squash(key);
-        if (k && !this.byAlias.has(k)) this.byAlias.set(k, p);
+      // Exact slug/alias matches must win over a squashed display name:
+      // squash() strips non-ASCII, so e.g. a provider named "Café" squashes
+      // to "cafe" and must not shadow another provider's exact alias "cafe".
+      const put = (map: Map<string, Provider>, key: string) => {
+        if (key && !map.has(key)) map.set(key, p);
+      };
+      put(this.bySlugSquash, squash(p.slug));
+      put(this.byNameExact, exactKey(p.name));
+      put(this.byNameSquash, squash(p.name));
+      for (const alias of p.aliases) {
+        put(this.byAliasExact, exactKey(alias));
+        put(this.byAliasSquash, squash(alias));
       }
       for (const m of p.models) {
         let set = this.modelIndex.get(m);
@@ -231,8 +255,11 @@ export class Catalog {
     const q = query.trim();
     const exact = this.bySlug.get(q) ?? this.bySlug.get(q.toLowerCase());
     if (exact) return exact;
-    const byAlias = this.byAlias.get(squash(q));
+    const byAlias = this.byAliasExact.get(exactKey(q)) ?? this.byNameExact.get(exactKey(q));
     if (byAlias) return byAlias;
+    const qs = squash(q);
+    const squashed = this.bySlugSquash.get(qs) ?? this.byAliasSquash.get(qs) ?? this.byNameSquash.get(qs);
+    if (squashed) return squashed;
     const host = hostOf(/^https?:/i.test(q) ? q : `https://${q}`);
     if (host && host.includes(".")) {
       const hit = this.providers.find((p) => p.domains.includes(host));
@@ -252,7 +279,7 @@ export class Catalog {
   filter(list: Provider[], f: ProviderFilters): Provider[] {
     const cats = f.category === undefined ? [] : Array.isArray(f.category) ? f.category : [f.category];
     const region = f.region ? normalizeRegion(f.region) : undefined;
-    const servedBy = f.serves_model ? new Set(this.searchModels(f.serves_model, { limit: 50 }).flatMap((h) => h.providers.map((p) => p.slug))) : undefined;
+    const servedBy = f.serves_model ? new Set(this.searchModels(f.serves_model, { limit: Number.MAX_SAFE_INTEGER }).flatMap((h) => h.providers.map((p) => p.slug))) : undefined;
     return list.filter((p) => {
       if (cats.length && !cats.some((c) => categoryMatches(p.category, c))) return false;
       if (f.openai_compatible !== undefined && p.openai_compatible !== f.openai_compatible) return false;
@@ -325,7 +352,9 @@ export class Catalog {
     const q = norm(query);
     if (!q) return [];
     const qs = squash(q);
-    const allowed = opts.providerFilters ? new Set(this.filter(this.providers, opts.providerFilters).map((p) => p.slug)) : undefined;
+    const allowed = opts.providerFilters
+      ? new Set(this.filter(this.providers, { ...opts.providerFilters, serves_model: undefined }).map((p) => p.slug))
+      : undefined;
     const scored: Array<{ model: string; score: number; slugs: string[] }> = [];
     for (const [model, slugSet] of this.modelIndex) {
       const m = norm(model);
