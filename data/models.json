@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T14:34:49.791135+00:00",
-  "total_providers": 754,
-  "total_models": 10602,
+  "updated_at": "2026-12-25T08:08:20.557627+00:00",
+  "total_providers": 759,
+  "total_models": 10640,
   "providers": {
     "openai": {
       "provider_id": 1,
@@ -4969,19 +4969,6 @@
         "llama-3.3-70b-instruct",
         "llama-4-maverick",
         "nemotron-3-super-120b"
-      ]
-    },
-    "openference-api": {
-      "provider_id": 242,
-      "provider_name": "Openference API",
-      "category": "IaaS",
-      "api_base_url": "https://api.openference.com/v1",
-      "models_endpoint": "https://api.openference.com/v1/models",
-      "count": 1,
-      "source": "static",
-      "updated_at": "2026-12-21T14:34:49.791135+00:00",
-      "models": [
-        "GLM-5.2"
       ]
     },
     "nube": {
@@ -19461,6 +19448,116 @@
       "models": [
         "gpt-image-2"
       ]
+    },
+    "hopscotch": {
+      "provider_id": 755,
+      "provider_name": "Hopscotch",
+      "category": "Gateway",
+      "api_base_url": "https://api.hopscotchlabs.ai/v1",
+      "models_endpoint": "https://api.hopscotchlabs.ai/v1/models",
+      "count": 4,
+      "source": "static",
+      "updated_at": "2026-12-25T08:08:20.557627+00:00",
+      "models": [
+        "z-ai/glm-5.3",
+        "google-aistudio/gemini-4-neon",
+        "moonshot-kimi/kimi-k3.1-pro",
+        "anthropic/claude-sonnet-5-5"
+      ]
+    },
+    "codebyai": {
+      "provider_id": 756,
+      "provider_name": "Code By AI",
+      "category": "Gateway",
+      "api_base_url": "https://www.codebyai.net/api/agent/v1",
+      "models_endpoint": "https://www.codebyai.net/api/agent/v1/models",
+      "count": 3,
+      "source": "static",
+      "updated_at": "2026-12-25T08:08:20.557627+00:00",
+      "models": [
+        "claude-sonnet-5",
+        "gpt-6.1-terra",
+        "gemini-3.8-flash"
+      ]
+    },
+    "beiluo-api": {
+      "provider_id": 757,
+      "provider_name": "Beiluo API (北洛API)",
+      "category": "Gateway",
+      "api_base_url": "https://beiluoxi.xyz/v1",
+      "models_endpoint": "https://beiluoxi.xyz/v1/models",
+      "count": 1,
+      "source": "static",
+      "updated_at": "2026-12-25T08:08:20.557627+00:00",
+      "models": [
+        "gpt-6.2-sol"
+      ]
+    },
+    "sendapi": {
+      "provider_id": 758,
+      "provider_name": "sendapi",
+      "category": "Gateway",
+      "api_base_url": "https://sendapi.top/v1",
+      "models_endpoint": "https://sendapi.top/v1/models",
+      "count": 30,
+      "source": "static",
+      "updated_at": "2026-12-25T08:08:20.557627+00:00",
+      "models": [
+        "gpt-6.3-astra",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.1-sol",
+        "gpt-6-sol",
+        "gpt-6-astra",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "codex-auto-review",
+        "claude-opus-5-6",
+        "claude-opus-5-5",
+        "claude-opus-5",
+        "claude-sonnet-5-6",
+        "claude-sonnet-5-5",
+        "claude-sonnet-5",
+        "claude-fable-5-2",
+        "claude-fable-5-1",
+        "claude-fable-5",
+        "claude-haiku-5-5",
+        "claude-opus-4-8",
+        "claude-opus-4-7",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-5",
+        "claude-haiku-4-5",
+        "gemini-4-neon",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash"
+      ]
+    },
+    "icodeeasy": {
+      "provider_id": 759,
+      "provider_name": "I Code Easy",
+      "category": "Gateway",
+      "api_base_url": "https://api.icodeeasy.ai/v1",
+      "models_endpoint": "https://api.icodeeasy.ai/v1/models",
+      "count": 1,
+      "source": "static",
+      "updated_at": "2026-12-25T08:08:20.557627+00:00",
+      "models": [
+        "k3.1-pro"
+      ]
+    },
+    "chixiaotao": {
+      "provider_id": 760,
+      "provider_name": "ChiXiaoTao API",
+      "category": "Gateway",
+      "api_base_url": "https://api.chixiaotao.cn/v1",
+      "models_endpoint": "https://api.chixiaotao.cn/v1/models",
+      "count": 0,
+      "source": "unavailable",
+      "updated_at": "2026-12-25T08:08:20.557627+00:00",
+      "models": []
     }
   }
 }

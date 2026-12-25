@@ -8,5 +8,5 @@
   "popular_models": [],
   "env_variable": "OLLAMA_SEARCH_API_KEY",
   "openai_compatible": false,
-  "notes": "Same API key as Ollama Cloud (from ollama.com/settings/keys)"
+  "notes": "Search surface of Ollama Cloud (parent provider: ollama-cloud). Same API key as Ollama Cloud (from ollama.com/settings/keys)."
 }

@@ -6,36 +6,66 @@ on:
     - cron: "0 6 * * 1"
   workflow_dispatch:
 
+# Shared with build-catalog.yml: both write generated catalog files to
+# main, so they must never run (and push) at the same time.
+concurrency:
+  group: catalog-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # Token is not persisted into .git/config while repo scripts run;
+          # the push step below authenticates explicitly.
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
 
+      # Build first so providers.json is current, then sync. The commit
+      # includes the rebuilt catalog artifacts together with models.json,
+      # so models.json can never reference a provider that providers.json
+      # (as committed) does not contain.
       - name: Refresh catalog artifacts, then sync live models
         run: |
           python scripts/build.py
+          python scripts/generate_readme.py
           python scripts/sync_models.py
 
-      - name: Commit models.json
+      - name: Commit synced catalogs
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/models.json
-          if git diff --staged --quiet; then
-            echo "No models.json changes."
-            exit 0
-          fi
-          git commit -m "chore: sync model catalogs [skip ci]"
-          git push
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3 4 5; do
+            git add data/id_map.json data/providers.json data/static_models.json data/models.json README.md
+            if git diff --staged --quiet; then
+              echo "No catalog changes."
+              exit 0
+            fi
+            git commit -m "chore: sync model catalogs [skip ci]"
+            if git push "$remote" HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}); rebasing onto latest main and re-syncing."
+            git fetch "$remote" main
+            git reset --hard FETCH_HEAD
+            python scripts/build.py
+            python scripts/generate_readme.py
+            python scripts/sync_models.py
+          done
+          echo "::error::Could not push synced catalogs after 5 attempts."
+          exit 1

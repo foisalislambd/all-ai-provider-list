@@ -1,9 +1,7 @@
 {
   "name": "QCode.cc",
   "slug": "qcode",
-  "aliases": [
-    "QCode"
-  ],
+  "aliases": [],
   "category": "Aggregator",
   "website": "https://qcode.cc",
   "api_base_url": "https://api.qcode.cc/openai/v1",

@@ -22,7 +22,9 @@ Usage (CLI):
 from __future__ import annotations
 
 import argparse
+import copy
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -37,10 +39,15 @@ _MODELS: dict[str, Any] | None = None
 
 
 def _load() -> list[dict[str, Any]]:
+    """Internal cached catalog. Callers must not mutate the result; public
+    functions return deep copies."""
     global _PROVIDERS
     if _PROVIDERS is None:
         with _DATA_FILE.open(encoding="utf-8") as f:
-            _PROVIDERS = json.load(f)
+            data = json.load(f)
+        if not isinstance(data, list):
+            raise ValueError("data/providers.json must contain a JSON array")
+        _PROVIDERS = [p for p in data if isinstance(p, dict)]
     return _PROVIDERS
 
 
@@ -51,7 +58,10 @@ def _load_models_db() -> dict[str, Any]:
             _MODELS = {"providers": {}}
         else:
             with _MODELS_FILE.open(encoding="utf-8") as f:
-                _MODELS = json.load(f)
+                data = json.load(f)
+            _MODELS = data if isinstance(data, dict) else {"providers": {}}
+            if not isinstance(_MODELS.get("providers"), dict):
+                _MODELS = {"providers": {}}
     return _MODELS
 
 
@@ -73,31 +83,32 @@ def get_models(query: str) -> dict[str, Any]:
             raise ValueError(f"Multiple providers matched {query!r}; be more specific.")
         result = result[0]
 
-    slug = result["slug"]
+    slug = result.get("slug")
     db = _load_models_db()
     entry = db.get("providers", {}).get(slug)
 
-    if entry:
+    if isinstance(entry, dict) and isinstance(entry.get("models"), list):
+        models = [m for m in entry["models"] if isinstance(m, str)]
         return {
-            "provider": result["name"],
+            "provider": result.get("name", slug),
             "slug": slug,
-            "count": entry["count"],
-            "source": entry["source"],
+            "count": len(models),
+            "source": entry.get("source") or "unknown",
             "models_endpoint": entry.get("models_endpoint"),
             "updated_at": entry.get("updated_at"),
-            "models": entry["models"],
+            "models": models,
         }
 
+    popular = [m for m in (result.get("popular_models") or []) if isinstance(m, str)]
     return {
-        "provider": result["name"],
+        "provider": result.get("name", slug),
         "slug": slug,
-        "count": len(result.get("popular_models", [])),
+        "count": len(popular),
         "source": "popular_models-fallback",
         "models_endpoint": None,
         "updated_at": None,
-        "models": result.get("popular_models", []),
+        "models": popular,
     }
-
 
 def search_models(text: str) -> list[dict[str, Any]]:
     """Find which providers offer models matching the query string."""
@@ -110,7 +121,9 @@ def search_models(text: str) -> list[dict[str, Any]]:
     provider_by_slug = {p["slug"]: p for p in _load()}
 
     for slug, entry in db.get("providers", {}).items():
-        matched = [m for m in entry.get("models", []) if q in m.lower()]
+        if not isinstance(entry, dict) or not isinstance(entry.get("models"), list):
+            continue
+        matched = [m for m in entry["models"] if isinstance(m, str) and q in m.lower()]
         if not matched:
             continue
         provider = provider_by_slug.get(slug, {})
@@ -123,24 +136,27 @@ def search_models(text: str) -> list[dict[str, Any]]:
             "models": matched,
         })
 
-    hits.sort(key=lambda x: (-x["match_count"], x["provider"]))
+    hits.sort(key=lambda x: (-x["match_count"], str(x["provider"])))
     return hits
 
 
-def lookup_with_models(query: str) -> dict[str, Any]:
-    """Provider details merged with full model list."""
+def lookup_with_models(query: str) -> dict[str, Any] | list[dict[str, Any]]:
+    """Provider details merged with full model list.
+
+    Returns a list when the query matches multiple providers (same shape
+    contract as lookup), a single dict otherwise.
+    """
     provider = lookup(query)
     if isinstance(provider, list):
-        return {"providers": [lookup_with_models(p["slug"]) for p in provider]}
+        return [lookup_with_models(p["slug"]) for p in provider if p.get("slug")]
 
     models_info = get_models(provider["slug"])
-    merged = dict(provider)
+    merged = copy.deepcopy(provider)
     merged["models_count"] = models_info["count"]
     merged["models_source"] = models_info["source"]
-    merged["models"] = models_info["models"]
+    merged["models"] = list(models_info["models"])
     merged["models_endpoint"] = models_info["models_endpoint"]
     return merged
-
 
 def _normalize(text: str) -> str:
     text = text.strip().lower()
@@ -195,30 +211,35 @@ def lookup(
     """
     Look up provider(s) by name, slug, alias, or API endpoint.
 
-    Set include_models=True to attach the full supported model list.
+    Set include_models=True to attach the full supported model list
+    (also for query=None / "all", which returns every provider).
 
     Returns a single provider dict if one match, a list if multiple,
     or all providers when query is None / empty / "all".
+    Returned dicts are deep copies; mutating them does not affect the cache.
     """
-    if include_models and query and str(query).strip().lower() != "all":
-        return lookup_with_models(query)
     if query is None or not str(query).strip() or str(query).strip().lower() == "all":
-        return all_providers()
+        providers = all_providers()
+        if include_models:
+            return [lookup_with_models(p["slug"]) for p in providers if p.get("slug")]
+        return providers
+    if include_models:
+        return lookup_with_models(str(query))
 
     q = _normalize(str(query))
     providers = _load()
 
+    def _one_or_many(hits: list[dict[str, Any]]):
+        copies = copy.deepcopy(hits)
+        return copies[0] if len(copies) == 1 else copies
+
     slug_hits = [p for p in providers if p.get("slug") == q]
-    if len(slug_hits) == 1:
-        return slug_hits[0]
     if slug_hits:
-        return slug_hits
+        return _one_or_many(slug_hits)
 
     name_hits = [p for p in providers if _normalize(str(p.get("name") or "")) == q]
-    if len(name_hits) == 1:
-        return name_hits[0]
     if name_hits:
-        return name_hits
+        return _one_or_many(name_hits)
 
     alias_hits = [
         p
@@ -230,105 +251,128 @@ def lookup(
             if isinstance(a, str) and a.lower() not in {"undefined", "null"}
         }
     ]
-    if len(alias_hits) == 1:
-        return alias_hits[0]
     if alias_hits:
-        return alias_hits
+        return _one_or_many(alias_hits)
 
     index = _get_index()
     if q in index:
-        matches = index[q]
-        return matches[0] if len(matches) == 1 else matches
+        return _one_or_many(index[q])
 
     # partial match on name, slug, aliases, endpoint
     partial: list[dict[str, Any]] = []
-    seen_ids: set[int] = set()
-    for provider in providers:
-        pid = provider["id"]
-        if pid in seen_ids:
+    seen: set[int] = set()
+    for position, provider in enumerate(providers):
+        if position in seen:
             continue
-        haystack = " ".join(_provider_search_keys(provider))
-        if q in haystack or any(q in k for k in _provider_search_keys(provider)):
+        keys = _provider_search_keys(provider)
+        if any(q in k for k in keys):
             partial.append(provider)
-            seen_ids.add(pid)
+            seen.add(position)
 
     if not partial:
         raise ValueError(f"No provider found for: {query!r}")
 
-    return partial[0] if len(partial) == 1 else partial
-
+    return _one_or_many(partial)
 
 def all_providers(
     category: str | None = None,
     openai_compatible: bool | None = None,
 ) -> list[dict[str, Any]]:
-    """Return all providers, optionally filtered."""
+    """Return all providers (deep copies), optionally filtered."""
     result = list(_load())
 
     if category:
         cat = category.strip().lower()
-        result = [p for p in result if p["category"].lower().startswith(cat) or cat in p["category"].lower()]
+        result = [
+            p for p in result
+            if cat in str(p.get("category") or "").lower()
+        ]
 
     if openai_compatible is not None:
-        result = [p for p in result if p["openai_compatible"] is openai_compatible]
+        result = [p for p in result if p.get("openai_compatible") is openai_compatible]
 
-    return result
-
+    return copy.deepcopy(result)
 
 def search(text: str) -> list[dict[str, Any]]:
-    """Fuzzy search across name, models, notes, and endpoint."""
+    """Search name, slug, aliases, notes, category, endpoint and model ids.
+
+    Deliberately not a raw-JSON substring match: searching "true" must not
+    match every provider whose openai_compatible flag is true.
+    """
     q = text.strip().lower()
     if not q:
         return all_providers()
 
+    models_db = _load_models_db().get("providers", {})
     hits: list[dict[str, Any]] = []
     for provider in _load():
-        blob = json.dumps(provider, ensure_ascii=False).lower()
-        if q in blob:
+        fields: list[str] = []
+        for key in ("name", "slug", "notes", "category", "api_base_url", "website", "env_variable"):
+            value = provider.get(key)
+            if isinstance(value, str):
+                fields.append(value)
+        for key in ("aliases", "popular_models"):
+            value = provider.get(key)
+            if isinstance(value, list):
+                fields.extend(v for v in value if isinstance(v, str))
+        entry = models_db.get(provider.get("slug"))
+        if isinstance(entry, dict) and isinstance(entry.get("models"), list):
+            fields.extend(m for m in entry["models"] if isinstance(m, str))
+        if any(q in field.lower() for field in fields):
             hits.append(provider)
-    return hits
-
+    return copy.deepcopy(hits)
 
 def categories() -> dict[str, int]:
     """Count providers per category."""
     counts: dict[str, int] = {}
     for provider in _load():
-        cat = provider["category"]
-        counts[cat] = counts.get(cat, 0) + 1
+        cat = provider.get("category")
+        if isinstance(cat, str) and cat:
+            counts[cat] = counts.get(cat, 0) + 1
     return counts
 
 
 def format_provider(provider: dict[str, Any], *, show_all_models: bool = False) -> str:
-    """Human-readable single provider summary."""
+    """Human-readable single provider summary (defensive about missing keys)."""
     lines = [
-        f"#{provider['id']} {provider['name']} [{provider['category']}]",
-        f"  Website:           {provider['website']}",
-        f"  API Base URL:      {provider['api_base_url']}",
+        f"#{provider.get('id', '?')} {provider.get('name', provider.get('slug', '?'))} "
+        f"[{provider.get('category', '?')}]",
+        f"  Website:           {provider.get('website') or 'N/A'}",
+        f"  API Base URL:      {provider.get('api_base_url') or 'N/A'}",
         f"  Env Variable:      {provider.get('env_variable') or 'N/A'}",
-        f"  OpenAI Compatible: {provider['openai_compatible']}",
-        f"  Notes:             {provider['notes']}",
+        f"  OpenAI Compatible: {provider.get('openai_compatible')}",
+        f"  Notes:             {provider.get('notes') or ''}",
     ]
-    if provider.get("aliases"):
-        lines.append(f"  Aliases:           {', '.join(provider['aliases'])}")
+    aliases = [a for a in (provider.get("aliases") or []) if isinstance(a, str)]
+    if aliases:
+        lines.append(f"  Aliases:           {', '.join(aliases)}")
 
-    if show_all_models or provider.get("models"):
-        models = provider.get("models")
-        if models is None and provider.get("slug"):
-            models = get_models(provider["slug"])["models"]
+    models = provider.get("models")
+    if not isinstance(models, list):
+        models = None
+    if show_all_models and models is None and provider.get("slug"):
+        info = get_models(provider["slug"])
+        models = info["models"]
+        provider = {**provider, "models_source": info["source"]}
+
+    if show_all_models or models:
         if models:
-            source = provider.get("models_source") or get_models(provider["slug"])["source"]
+            source = provider.get("models_source") or "catalog"
             lines.append(f"  Models ({len(models)}, {source}):")
             for model in models:
                 lines.append(f"    - {model}")
         else:
-            popular = ", ".join(provider.get("popular_models", []))
+            popular = ", ".join(
+                m for m in (provider.get("popular_models") or []) if isinstance(m, str)
+            )
             lines.append(f"  Popular Models:    {popular}")
     else:
-        popular = ", ".join(provider.get("popular_models", []))
+        popular = ", ".join(
+            m for m in (provider.get("popular_models") or []) if isinstance(m, str)
+        )
         lines.append(f"  Popular Models:    {popular}")
 
     return "\n".join(lines)
-
 
 def _print_result(
     result: dict[str, Any] | list[dict[str, Any]],
@@ -361,13 +405,30 @@ def _print_model_search(hits: list[dict[str, Any]], as_json: bool) -> None:
 
     print(f"Found {len(hits)} provider(s) with matching models:\n")
     for hit in hits:
-        print(f"{hit['provider']} [{hit['category']}] — {hit['match_count']} match(es)")
-        print(f"  API: {hit['api_base_url']}")
-        for model in hit["models"][:20]:
+        print(f"{hit.get('provider')} [{hit.get('category')}] — {hit.get('match_count', 0)} match(es)")
+        print(f"  API: {hit.get('api_base_url')}")
+        for model in (hit.get("models") or [])[:20]:
             print(f"    - {model}")
-        if hit["match_count"] > 20:
+        if hit.get("match_count", 0) > 20:
             print(f"    ... and {hit['match_count'] - 20} more")
         print()
+
+
+def _filter_by_category(result, category: str | None):
+    if not category:
+        return result
+    cat = category.strip().lower()
+    if isinstance(result, list):
+        return [p for p in result if cat in str(p.get("category") or "").lower()]
+    if cat in str(result.get("category") or "").lower():
+        return result
+    return []
+
+
+def _attach_models(result):
+    if isinstance(result, list):
+        return [lookup_with_models(p["slug"]) for p in result if p.get("slug")]
+    return lookup_with_models(result["slug"])
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -384,6 +445,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--search-model", help="Search model IDs across all providers")
     args = parser.parse_args(argv)
 
+    # Never silently ignore a flag combination.
+    if args.search_model and (args.models or args.category or args.search or args.all or args.query or args.count):
+        parser.error("--search-model cannot be combined with other selectors/flags")
+    if args.count and (args.models or args.category or args.search or args.all or args.query):
+        parser.error("--count cannot be combined with other selectors/flags")
+    if args.search and (args.all or args.query):
+        parser.error("--search cannot be combined with a query or --all")
+
     try:
         if args.count:
             print(json.dumps(categories(), indent=2))
@@ -396,24 +465,16 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.search:
             result = search(args.search)
-        elif args.all:
+            result = _filter_by_category(result, args.category)
+            if args.models:
+                result = _attach_models(result)
+        elif args.all or not args.query:
             result = all_providers(category=args.category)
             if args.models:
-                result = [lookup_with_models(p["slug"]) for p in result]
-        elif args.query:
-            if args.models:
-                result = lookup_with_models(args.query)
-            else:
-                result = lookup(args.query)
-            if args.category:
-                if isinstance(result, list):
-                    result = [p for p in result if args.category.lower() in p["category"].lower()]
-                elif args.category.lower() not in result["category"].lower():
-                    result = []
+                result = _attach_models(result)
         else:
-            result = all_providers(category=args.category)
-            if args.models:
-                result = [lookup_with_models(p["slug"]) for p in result]
+            result = lookup_with_models(args.query) if args.models else lookup(args.query)
+            result = _filter_by_category(result, args.category)
 
         if isinstance(result, list) and not result:
             print("No providers matched.", file=sys.stderr)
@@ -425,7 +486,23 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
         return 1
+    except BrokenPipeError:
+        # e.g. `python llm_lookup.py --all | head`
+        try:
+            devnull = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(devnull, sys.stdout.fileno())
+        except OSError:
+            pass
+        return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except BrokenPipeError:
+        try:
+            devnull = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(devnull, sys.stdout.fileno())
+        except OSError:
+            pass
+        raise SystemExit(0)

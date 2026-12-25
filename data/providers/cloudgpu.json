@@ -6,7 +6,7 @@
     "cloudgpu-model-api"
   ],
   "category": "Gateway",
-  "website": "https://cloudgpu.app/api?utm_source=all-llm-provider-list&utm_medium=directory&utm_campaign=202611_api_dir",
+  "website": "https://cloudgpu.app/api",
   "api_base_url": "https://cloudgpu.app/v1",
   "popular_models": [
     "deepseek-v4.1-flash",

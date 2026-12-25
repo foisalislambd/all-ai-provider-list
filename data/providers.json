@@ -2447,7 +2447,7 @@
     ],
     "env_variable": null,
     "openai_compatible": true,
-    "notes": "Free plan: 3-day trial with open-source models — no credit card required; Sign in with your Openference account to route requests through api.openference.com. An active plan is required for inference — OAuth may authenticate but return 402 without one."
+    "notes": "Free plan: 3-day trial with open-source models — no credit card required; Sign in with your Openference account to route requests through api.openference.com. An active plan is required for inference — OAuth may authenticate but return 402 without one. API-key access uses the OPENFERENCE_API_KEY environment variable (see the former openference-api entry, removed as a duplicate of this provider)."
   },
   {
     "id": 133,
@@ -2501,7 +2501,7 @@
     "popular_models": [],
     "env_variable": null,
     "openai_compatible": false,
-    "notes": "Import your Antigravity CLI (`agy`) login (paste/upload its token file), auto-detect a local CLI login, or sign in with Google. Shares the Antigravity backend (incl. Claude models)."
+    "notes": "CLI surface of Antigravity (see the antigravity entry for the product/IDE sign-in). Import your Antigravity CLI (`agy`) login (paste/upload its token file), auto-detect a local CLI login, or sign in with Google. Shares the Antigravity backend (incl. Claude models)."
   },
   {
     "id": 136,
@@ -2573,7 +2573,7 @@
     "popular_models": [],
     "env_variable": null,
     "openai_compatible": false,
-    "notes": "OAuth / IDE subscription. Sign in through the official CLI or app; no separate API key in most cases."
+    "notes": "Antigravity product/IDE entry (see the agy entry for the Antigravity CLI login). OAuth / IDE subscription. Sign in through the official CLI or app; no separate API key in most cases."
   },
   {
     "id": 140,
@@ -3583,7 +3583,7 @@
     "popular_models": [],
     "env_variable": "PERPLEXITY_SEARCH_API_KEY",
     "openai_compatible": false,
-    "notes": "Same API key as Perplexity (pplx-...)"
+    "notes": "Search surface of Perplexity (parent provider: perplexity). Same API key as Perplexity (pplx-...)."
   },
   {
     "id": 197,
@@ -3768,7 +3768,7 @@
     "popular_models": [],
     "env_variable": "X_SEARCH_API_KEY",
     "openai_compatible": false,
-    "notes": "SuperGrok OAuth (xai-oauth) or xAI API key. This is Grok X Search, not the X Developer MCP."
+    "notes": "Search surface of xAI / Grok (parent provider: xai). SuperGrok OAuth (xai-oauth) or xAI API key. This is Grok X Search, not the X Developer MCP."
   },
   {
     "id": 210,
@@ -3796,7 +3796,7 @@
     "popular_models": [],
     "env_variable": "OLLAMA_SEARCH_API_KEY",
     "openai_compatible": false,
-    "notes": "Same API key as Ollama Cloud (from ollama.com/settings/keys)"
+    "notes": "Search surface of Ollama Cloud (parent provider: ollama-cloud). Same API key as Ollama Cloud (from ollama.com/settings/keys)."
   },
   {
     "id": 212,
@@ -4263,23 +4263,6 @@
     "env_variable": "OPENVECTA_API_KEY",
     "openai_compatible": true,
     "notes": "Free credits on signup for OpenAI-compatible inference across LLMs, embeddings, and reasoning models"
-  },
-  {
-    "id": 242,
-    "name": "Openference API",
-    "slug": "openference-api",
-    "aliases": [
-      "ofa"
-    ],
-    "category": "IaaS",
-    "website": "https://openference.com",
-    "api_base_url": "https://api.openference.com/v1",
-    "popular_models": [
-      "GLM-5.2"
-    ],
-    "env_variable": "OPENFERENCE_API_KEY",
-    "openai_compatible": true,
-    "notes": "Free plan: 3-day trial with open-source models — no credit card required"
   },
   {
     "id": 243,
@@ -7656,7 +7639,6 @@
     "name": "ai&",
     "slug": "aiand",
     "aliases": [
-      "aiand",
       "motif"
     ],
     "category": "Gateway",
@@ -8608,7 +8590,7 @@
       "cloudgpu-model-api"
     ],
     "category": "Gateway",
-    "website": "https://cloudgpu.app/api?utm_source=all-llm-provider-list&utm_medium=directory&utm_campaign=202611_api_dir",
+    "website": "https://cloudgpu.app/api",
     "api_base_url": "https://cloudgpu.app/v1",
     "popular_models": [
       "deepseek-v4.1-flash",
@@ -8797,9 +8779,7 @@
     "id": 500,
     "name": "QCode.cc",
     "slug": "qcode",
-    "aliases": [
-      "QCode"
-    ],
+    "aliases": [],
     "category": "Aggregator",
     "website": "https://qcode.cc",
     "api_base_url": "https://api.qcode.cc/openai/v1",
@@ -12552,9 +12532,7 @@
     "id": 729,
     "name": "Shop AI Pro",
     "slug": "shopaipro",
-    "aliases": [
-      "ShopAIPro"
-    ],
+    "aliases": [],
     "category": "Gateway",
     "website": "https://shopaipro.tech/docs/codex-cli",
     "api_base_url": "https://shopaipro.tech/v1",
@@ -12569,7 +12547,6 @@
     "name": "Norma (NormaHub)",
     "slug": "normahub",
     "aliases": [
-      "NormaHub",
       "Norma"
     ],
     "category": "Gateway",
@@ -12987,9 +12964,7 @@
     "id": 754,
     "name": "伍六七API",
     "slug": "vooqi",
-    "aliases": [
-      "Vooqi"
-    ],
+    "aliases": [],
     "category": "Gateway",
     "website": "https://vooqi.xyz/",
     "api_base_url": "https://vooqi.xyz/v1",
@@ -13083,5 +13058,19 @@
     "env_variable": "ICODEEASY_API_KEY",
     "openai_compatible": true,
     "notes": "Paid multi-provider gateway with OpenAI-compatible Chat Completions. Prices vary by model and are listed in CNY."
+  },
+  {
+    "id": 760,
+    "name": "ChiXiaoTao API",
+    "slug": "chixiaotao",
+    "aliases": [
+      "恶小梦 API"
+    ],
+    "category": "Gateway",
+    "website": "https://api.chixiaotao.cn",
+    "api_base_url": "https://api.chixiaotao.cn/v1",
+    "env_variable": "CHIXIAOTAO_API_KEY",
+    "openai_compatible": true,
+    "notes": "OpenAI-compatible multi-model gateway (New API) with USDT, Alipay and WeChat Pay top-up and a live integrity monitor at /truth."
   }
 ]
