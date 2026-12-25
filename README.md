@@ -1,6 +1,6 @@
 # All AI providers
 
-**759 providers** · 9,371 provider–model entries · API URLs, env vars, and model names in one place.
+**759 providers** · 9,367 provider–model entries · API URLs, env vars, and model names in one place.
 
 Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-25.
 
