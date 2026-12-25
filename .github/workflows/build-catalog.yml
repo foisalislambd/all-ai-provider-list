@@ -9,8 +9,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Shared with sync-models.yml: both write generated catalog files to main,
+# so they must never run (and push) at the same time.
 concurrency:
-  group: build-catalog-main
+  group: catalog-main
   cancel-in-progress: false
 
 permissions:
@@ -19,14 +21,17 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # Token is not persisted into .git/config while repo scripts run;
+          # the push step below authenticates explicitly.
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
 
@@ -36,13 +41,28 @@ jobs:
           python scripts/generate_readme.py
 
       - name: Commit generated files
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/id_map.json data/providers.json data/static_models.json README.md
-          if git diff --staged --quiet; then
-            echo "No generated-file changes."
-            exit 0
-          fi
-          git commit -m "chore: regenerate provider catalog and README [skip ci]"
-          git push
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3 4 5; do
+            git add data/id_map.json data/providers.json data/static_models.json data/models.json README.md
+            if git diff --staged --quiet; then
+              echo "No generated-file changes."
+              exit 0
+            fi
+            git commit -m "chore: regenerate provider catalog and README [skip ci]"
+            if git push "$remote" HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}); rebasing onto latest main and regenerating."
+            git fetch "$remote" main
+            git reset --hard FETCH_HEAD
+            python scripts/build.py
+            python scripts/generate_readme.py
+          done
+          echo "::error::Could not push generated catalog after 5 attempts."
+          exit 1

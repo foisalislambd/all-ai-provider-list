@@ -4,10 +4,14 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import sys
+import tempfile
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 PROVIDERS_FILE = ROOT / "data" / "providers.json"
@@ -15,7 +19,20 @@ STATIC_FILE = ROOT / "data" / "static_models.json"
 README_FILE = ROOT / "README.md"
 MCP_SECTION_FILE = ROOT / "scripts" / "templates" / "mcp_section.md"
 STAR_HISTORY_FILE = ROOT / "scripts" / "templates" / "star_history.md"
-MCP_TOOL_COUNT = 13
+_FALLBACK_MCP_TOOL_COUNT = 13
+
+
+def mcp_tool_count() -> int:
+    """Derive the MCP tool count from mcp/src/server.ts registerTool calls,
+    so the README cannot drift from the server. Falls back to the last known
+    count if the source file is not present."""
+    server = ROOT / "mcp" / "src" / "server.ts"
+    try:
+        text = server.read_text(encoding="utf-8")
+    except OSError:
+        return _FALLBACK_MCP_TOOL_COUNT
+    count = len(re.findall(r"\.registerTool\s*\(", text))
+    return count or _FALLBACK_MCP_TOOL_COUNT
 
 PLACEHOLDER_URLS = {
     "",
@@ -53,9 +70,13 @@ README_SKIP_CATEGORIES = {"Web Cookie"}
 
 
 def is_real_url(url: str | None) -> bool:
-    if not url:
+    if not url or not isinstance(url, str):
         return False
-    return url.strip().lower() not in PLACEHOLDER_URLS and url.strip().lower().startswith("http")
+    stripped = url.strip()
+    if stripped.lower() in PLACEHOLDER_URLS:
+        return False
+    parsed = urlparse(stripped)
+    return parsed.scheme.lower() in ("http", "https") and bool(parsed.netloc)
 
 
 def slugify_name(name: str) -> str:
@@ -64,25 +85,52 @@ def slugify_name(name: str) -> str:
     return s.strip("-")
 
 
-def md_cell(text: str | None, code: bool = False) -> str:
+_MD_ESCAPES = str.maketrans({c: "\\" + c for c in "\\`*_[]()<>|~"})
+
+
+def md_escape(text) -> str:
+    """Escape contributor-controlled text for a Markdown table cell.
+
+    Provider names/notes/model ids are untrusted input: brackets, parens,
+    angle brackets, backticks and pipes must not become links, HTML, code
+    spans, or extra table columns. Newlines collapse to spaces.
+    """
     if text is None:
         return ""
-    s = str(text).replace("|", "\\|").replace("\n", " ").strip()
+    s = str(text).replace("\r\n", " ").replace("\n", " ").replace("\r", " ")
+    return s.translate(_MD_ESCAPES).strip()
+
+
+def md_cell(text: str | None, code: bool = False) -> str:
     if code:
-        return f"`{s}`"
-    return s
+        return code_cell(text)
+    return md_escape(text)
+
+
+def code_cell(text) -> str:
+    """Inline-code cell: content is literal except backticks (which would end
+    the span), pipes (which would split the table) and newlines."""
+    if text is None:
+        return ""
+    s = str(text).replace("\r\n", " ").replace("\n", " ").replace("\r", " ").strip()
+    s = s.replace("`", "'").replace("|", "\\|")
+    return f"`{s}`" if s else ""
 
 
 def website_link(name: str, url: str) -> str:
-    if url.startswith("http"):
-        return f"[{md_cell(name)}]({url})"
-    return f"**{md_cell(name)}**"
+    # Only a real http(s) URL becomes a link; anything else (javascript:,
+    # placeholders, junk) renders as plain bold text. The target is
+    # percent-encoded so spaces/parens/brackets cannot break out of (...).
+    if is_real_url(url):
+        target = quote(url.strip(), safe=":/?#@!$&'*+,;=%-._~")
+        return f"[{md_escape(name)}]({target})"
+    return f"**{md_escape(name)}**"
 
 
 def popular_cell(models: list) -> str:
     if not models:
         return "—"
-    return ", ".join(str(m) for m in models[:3])
+    return ", ".join(md_escape(m) for m in models[:3])
 
 
 def render_category_table(providers: list[dict]) -> str:
@@ -92,10 +140,10 @@ def render_category_table(providers: list[dict]) -> str:
     ]
     for p in providers:
         url = p.get("api_base_url") or ""
-        url_cell = f"`{url}`" if is_real_url(url) else md_cell(url)
-        env = f"`{p['env_variable']}`" if p.get("env_variable") else "—"
+        url_cell = code_cell(url) if is_real_url(url) else md_escape(url)
+        env = code_cell(p["env_variable"]) if p.get("env_variable") else "—"
         lines.append(
-            f"| {website_link(p['name'], p.get('website', ''))} | {url_cell} | {md_cell(popular_cell(p.get('popular_models') or []))} | {env} |"
+            f"| {website_link(p.get('name', ''), p.get('website', ''))} | {url_cell} | {popular_cell(p.get('popular_models') or [])} | {env} |"
         )
     return "\n".join(lines)
 
@@ -103,20 +151,25 @@ def render_category_table(providers: list[dict]) -> str:
 def load_mcp_section() -> str:
     """The MCP server section lives in a plain Markdown template (no f-string escaping)."""
     if not MCP_SECTION_FILE.exists():
-        return ""
+        raise FileNotFoundError(f"missing README template: {MCP_SECTION_FILE}")
     text = MCP_SECTION_FILE.read_text(encoding="utf-8").strip()
-    return text.replace("{{TOOL_COUNT}}", str(MCP_TOOL_COUNT)) + "\n\n"
+    return text.replace("{{TOOL_COUNT}}", str(mcp_tool_count())) + "\n\n"
 
 
 def load_star_history_section() -> str:
     """Star History chart at the bottom of the README."""
     if not STAR_HISTORY_FILE.exists():
-        return ""
+        raise FileNotFoundError(f"missing README template: {STAR_HISTORY_FILE}")
     text = STAR_HISTORY_FILE.read_text(encoding="utf-8").strip()
     return "\n" + text + "\n"
 
 
 def generate_readme(providers: list[dict], model_count: int) -> str:
+    known_categories = {key for key, _t, _b in CATEGORY_SECTIONS} | README_SKIP_CATEGORIES
+    unknown = sorted({p.get("category") for p in providers} - known_categories)
+    if unknown:
+        # Never silently drop a provider from the README.
+        raise ValueError(f"unknown provider categories (add a section or fix data): {unknown}")
     counts: dict[str, int] = defaultdict(int)
     by_cat: dict[str, list[dict]] = defaultdict(list)
     for p in providers:
@@ -150,7 +203,9 @@ def generate_readme(providers: list[dict], model_count: int) -> str:
         )
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    models_bit = f"{model_count:,} model IDs · " if model_count else ""
+    # The count sums per-provider lists, so the same model id offered by
+    # several providers is counted several times: label it honestly.
+    models_bit = f"{model_count:,} provider–model entries · " if model_count else ""
     mcp_section = load_mcp_section()
     star_history_section = load_star_history_section()
 
@@ -276,21 +331,58 @@ def load_static() -> dict[str, list[str]]:
     if not STATIC_FILE.exists():
         return {}
     data = json.loads(STATIC_FILE.read_text(encoding="utf-8"))
-    return data.get("providers", data)
+    providers = data.get("providers", data) if isinstance(data, dict) else {}
+    return providers if isinstance(providers, dict) else {}
+
+
+def compute_model_count(providers: list[dict], static: dict[str, list[str]]) -> int:
+    """Sum of per-provider model lists (provider–model entries, not unique ids).
+
+    The popular_models fallback applies only when a provider has no static
+    list at all; an intentionally empty static list counts as zero.
+    """
+    total = 0
+    for row in providers:
+        slug = row.get("slug")
+        if slug in static:
+            ids = static[slug]
+        else:
+            ids = row.get("popular_models") or []
+        total += len(ids) if isinstance(ids, list) else 0
+    return total
+
+
+def atomic_write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), prefix=path.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_name, path)
+    except BaseException:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
 
 
 def main() -> int:
-    providers = json.loads(PROVIDERS_FILE.read_text(encoding="utf-8"))
-    static = load_static()
-    model_count = 0
-    for row in providers:
-        ids = static.get(row["slug"]) or row.get("popular_models") or []
-        model_count += len(ids)
-
-    README_FILE.write_text(generate_readme(providers, model_count), encoding="utf-8")
+    try:
+        providers = json.loads(PROVIDERS_FILE.read_text(encoding="utf-8"))
+        static = load_static()
+        if not isinstance(providers, list):
+            raise ValueError("data/providers.json must be an array")
+        model_count = compute_model_count(providers, static)
+        readme = generate_readme(providers, model_count)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError, KeyError) as exc:
+        print(f"generate_readme failed: {exc}", file=sys.stderr)
+        return 1
+    atomic_write_text(README_FILE, readme)
     print(f"Wrote {README_FILE} ({len(providers)} providers)")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
