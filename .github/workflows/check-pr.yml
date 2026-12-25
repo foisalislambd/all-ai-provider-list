@@ -35,4 +35,13 @@ jobs:
           python-version: "3.12"
 
       - name: Validate provider files and PR paths
-        run: python base/scripts/validate.py --root pr --diff-base "${{ github.event.pull_request.base.sha }}"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if python base/scripts/validate.py --help | grep -q -- '--root'; then
+            python base/scripts/validate.py --root pr --diff-base "$BASE_SHA"
+          else
+            # Base branch predates --root (bootstrap): run the base
+            # validator from inside the PR checkout instead.
+            cd pr && python ../base/scripts/validate.py --diff-base "$BASE_SHA"
+          fi
