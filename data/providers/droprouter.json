@@ -1,0 +1,33 @@
+{
+  "name": "DropRouter",
+  "slug": "droprouter",
+  "aliases": [
+    "drop-router"
+  ],
+  "category": "Gateway",
+  "website": "https://droprouter.com",
+  "api_base_url": "https://droprouter.com/v1",
+  "popular_models": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra",
+    "gemini-helium",
+    "deepseek-v4.1-flash"
+  ],
+  "env_variable": "DROPROUTER_API_KEY",
+  "openai_compatible": true,
+  "notes": "Prepaid gateway to third-party suppliers; OpenAI and Anthropic compatible, with text, image, video and embedding models.",
+  "models": [
+    "claude-opus-5-6",
+    "claude-haiku-4-5",
+    "gpt-6.3-astra",
+    "gpt-6.1-sol",
+    "gpt-5-mini",
+    "gemini-helium",
+    "deepseek-v4.1-flash",
+    "kimi-k3",
+    "glm-5.3-flash",
+    "grok-4-5",
+    "qwen3-coder-turbo",
+    "qwen3-embedding-8b"
+  ]
+}
