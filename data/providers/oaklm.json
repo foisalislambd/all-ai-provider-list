@@ -11,7 +11,7 @@
   ],
   "env_variable": "OAKLM_API_KEY",
   "openai_compatible": true,
-  "notes": "Independent gateway to DeepSeek, GLM, Qwen, MiMo and Nemotron models for coding and security work. Also accepts OpenAI Responses and Anthropic Messages. Text only. Prepaid credit or 30-day plans.",
+  "notes": "Independent gateway to DeepSeek, GLM, GPT, Qwen, MiMo and Nemotron models for coding and security work. Also accepts OpenAI Responses and Anthropic Messages. Text only. Prepaid credit or 30-day plans.",
   "models": [
     "deepseek-flash-4.1-cyber",
     "deepseek-v4.1-flash-1214",
@@ -23,6 +23,8 @@
     "mimo-v2.6-pro",
     "mimo-v2.6-flash",
     "nemotron-3-super-120b",
-    "oak-flash"
+    "oak-flash",
+    "gpt-6.2-sol",
+    "gpt-6.1-terra"
   ]
 }
