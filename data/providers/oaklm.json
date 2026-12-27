@@ -1,0 +1,29 @@
+{
+  "name": "OakLM",
+  "slug": "oaklm",
+  "category": "Gateway",
+  "website": "https://oaklm.com",
+  "api_base_url": "https://api.oaklm.com/v1",
+  "popular_models": [
+    "deepseek-flash-4.1-cyber",
+    "glm-5.3",
+    "qwen3.8-max"
+  ],
+  "env_variable": "OAKLM_API_KEY",
+  "openai_compatible": true,
+  "notes": "Independent gateway to DeepSeek, GLM, Qwen, MiMo and Nemotron models for coding and security work. Also accepts OpenAI Responses and Anthropic Messages. Text only. Prepaid credit or 30-day plans.",
+  "models": [
+    "deepseek-flash-4.1-cyber",
+    "deepseek-v4.1-flash-1214",
+    "deepseek-v4-pro-0813",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "glm-5.3-flash-cyber",
+    "qwen3.8-max",
+    "qwen3.8-flash",
+    "mimo-v2.6-pro",
+    "mimo-v2.6-flash",
+    "nemotron-3-super-120b",
+    "oak-flash"
+  ]
+}
