@@ -1,0 +1,16 @@
+{
+  "name": "HaryAI",
+  "slug": "haryai",
+  "category": "Gateway",
+  "website": "https://haryai.com/en",
+  "api_base_url": "https://api.haryai.com/v1",
+  "popular_models": [
+    "deepseek-flash",
+    "kimi-k3.1-pro",
+    "claude-sonnet-5-6",
+    "doubao-seedance-2-6-261215"
+  ],
+  "env_variable": "HARYAI_API_KEY",
+  "openai_compatible": true,
+  "notes": "Pay-as-you-go API for chat, image, video and audio models. Chat works in OpenAI Chat Completions, OpenAI Responses and Anthropic Messages formats; video uses the vendors' own task formats under https://api.haryai.com/api/v3 and /api/v1. GET https://api.haryai.com/v1/models lists the models with a key. Docs: https://haryai.com/en/docs/api."
+}
