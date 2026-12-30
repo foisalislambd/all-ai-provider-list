@@ -5,26 +5,21 @@
   "website": "https://oaklm.com",
   "api_base_url": "https://api.oaklm.com/v1",
   "popular_models": [
-    "deepseek-flash-4.1-cyber",
-    "glm-5.3",
-    "qwen3.8-max"
+    "deepseek-v4.1-flash-1214",
+    "glm-5.4",
+    "kimi-k3.2-flash"
   ],
   "env_variable": "OAKLM_API_KEY",
   "openai_compatible": true,
-  "notes": "Independent gateway to DeepSeek, GLM, GPT, Qwen, MiMo and Nemotron models for coding and security work. Also accepts OpenAI Responses and Anthropic Messages. Text only. Prepaid credit or 30-day plans.",
+  "notes": "Independent gateway to DeepSeek, GLM, Kimi, Qwen, MiniMax and Grok models for coding. Also accepts OpenAI Responses and Anthropic Messages. Text only. Prepaid credit or 30-day plans.",
   "models": [
-    "deepseek-flash-4.1-cyber",
     "deepseek-v4.1-flash-1214",
-    "deepseek-v4-pro-0813",
-    "glm-5.3",
-    "glm-5.3-flash",
-    "qwen3.8-max",
-    "qwen3.8-flash",
-    "mimo-v2.6-pro",
-    "mimo-v2.6-flash",
-    "nemotron-3-super-120b",
-    "oak-flash",
-    "gpt-6.2-sol",
-    "gpt-6.1-terra"
+    "glm-5.4",
+    "kimi-k3.2-flash",
+    "kimi-k3.1-pro",
+    "qwen4-max",
+    "minimax-m4",
+    "grok-4.7",
+    "glm-5.3"
   ]
 }
