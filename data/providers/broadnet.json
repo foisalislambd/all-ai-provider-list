@@ -1,0 +1,34 @@
+{
+  "name": "BroadNet Inference",
+  "slug": "broadnet",
+  "aliases": [
+    "broadnet-inference"
+  ],
+  "category": "IaaS",
+  "website": "https://inference.broadnet.ai",
+  "api_base_url": "https://inference.broadnet.ai/v1",
+  "popular_models": [
+    "broadnet/deepseek-v4.1-flash",
+    "broadnet/glm-5.4",
+    "broadnet/glm-5.3-flash"
+  ],
+  "env_variable": "BROADNET_API_KEY",
+  "openai_compatible": true,
+  "notes": "OpenAI-compatible API for open-weight models, pay as you go per token or flat price per session. Prompts and answers are never logged or stored. Prices as JSON: https://inference.broadnet.ai/pricing.json",
+  "models": [
+    "broadnet/deepseek-v4.1-flash",
+    "broadnet/glm-5.4",
+    "broadnet/glm-5.3",
+    "broadnet/glm-5.3-flash",
+    "broadnet/qwen3.8-27b",
+    "broadnet/qwen4-35b-a3b",
+    "broadnet/hy4-flash",
+    "broadnet/hy4.1-flash",
+    "broadnet/nemotron-3.5-lightning",
+    "broadnet/gemma-4-26b-a4b",
+    "broadnet/cohere-transcribe-arabic",
+    "broadnet/cohere-transcribe",
+    "broadnet/translate",
+    "broadnet/decider-1"
+  ]
+}
