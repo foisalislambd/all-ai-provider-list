@@ -11,15 +11,18 @@
   ],
   "env_variable": "OAKLM_API_KEY",
   "openai_compatible": true,
-  "notes": "Independent gateway to DeepSeek, GLM, Kimi, Qwen, MiniMax and Grok models for coding. Also accepts OpenAI Responses and Anthropic Messages. Text only. Prepaid credit or 30-day plans.",
+  "notes": "Independent gateway to DeepSeek, GLM, Kimi, Gemini, Qwen, MiniMax, Grok and Mistral models. Also accepts OpenAI Responses and Anthropic Messages. Most models read pictures. Prepaid credit or 30-day plans.",
   "models": [
     "deepseek-v4.1-flash-1214",
     "glm-5.4",
     "kimi-k3.2-flash",
+    "gemini-4-neon",
     "kimi-k3.1-pro",
     "qwen4-max",
     "minimax-m4",
     "grok-4.7",
+    "mistral-5-flash",
+    "deepseek-v4-pro-0813",
     "glm-5.3"
   ]
 }
