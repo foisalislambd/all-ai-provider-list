@@ -1,0 +1,10 @@
+{
+  "name": "UnlimLLM",
+  "slug": "unlimllm",
+  "category": "Gateway",
+  "website": "https://unlimllm.mooo.com",
+  "api_base_url": "https://unlimllm.mooo.com/v1",
+  "openai_compatible": true,
+  "notes": "API keys are issued through Telegram. DeepSeek is available on 24-hour plans, while GPT and Claude are billed by token.",
+  "popular_models": ["deepseek-v4-1-flash-1017-uncensored"]
+}
