@@ -1,0 +1,22 @@
+{
+  "name": "Arcium Blackthorn",
+  "slug": "arcium-blackthorn",
+  "aliases": [
+    "arcium",
+    "blackthorn"
+  ],
+  "category": "IaaS",
+  "website": "https://www.arcium.com/blackthorn",
+  "api_base_url": "https://bt-api.arcium.com/v1",
+  "popular_models": [
+    "qwen4-35b-a3b-bllm",
+    "deepseek-v4.1-flash"
+  ],
+  "env_variable": "BLACKTHORN_API_KEY",
+  "openai_compatible": true,
+  "notes": "Confidential-computing (TEE) inference for open-weight models on NVIDIA Confidential Computing GPUs, behind an OpenAI-compatible API. Sealed models split the GPU's session keys with multi-party computation (MPC); CVM models run in Intel TDX confidential VMs. The hosted API encrypts prompts in a gateway TEE; the blackthorn CLI encrypts them on your own device. Docs: https://docs.arcium.com/blackthorn/api Models: https://www.arcium.com/blackthorn/models",
+  "models": [
+    "qwen4-35b-a3b-bllm",
+    "deepseek-v4.1-flash"
+  ]
+}
