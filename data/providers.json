@@ -13293,5 +13293,24 @@
     "env_variable": "BROADNET_API_KEY",
     "openai_compatible": true,
     "notes": "OpenAI-compatible API for open-weight models, pay as you go per token or flat price per session. Prompts and answers are never logged or stored. Prices as JSON: https://inference.broadnet.ai/pricing.json"
+  },
+  {
+    "id": 773,
+    "name": "Arka (BuildItOmi)",
+    "slug": "arka-builditomi",
+    "aliases": [
+      "arka",
+      "builditomi"
+    ],
+    "category": "Frontier",
+    "website": "https://arka.builditomi.com",
+    "api_base_url": "https://api.builditomi.com/v1",
+    "popular_models": [
+      "arka-1.3-max",
+      "arka-1.2-max"
+    ],
+    "env_variable": "ARKA_API_KEY",
+    "openai_compatible": true,
+    "notes": "First-party API for the proprietary Arka models. Arka 1.3 Max: text, image and speech input, text output, 262,144-token context, $0.10 input and $0.40 output per million tokens. Docs: https://arka.builditomi.com/docs"
   }
 ]

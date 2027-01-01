@@ -1,6 +1,6 @@
 # All AI providers
 
-**771 providers** · 9,608 provider–model entries · API URLs, env vars, and model names in one place.
+**772 providers** · 9,610 provider–model entries · API URLs, env vars, and model names in one place.
 
 Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2027-01-01.
 
@@ -406,7 +406,7 @@ print(client.chat.completions.create(
 
 | Category | Count |
 |----------|-------|
-| [Frontier labs](#frontier-labs) | 82 |
+| [Frontier labs](#frontier-labs) | 83 |
 | [Inference platforms](#inference-platforms) | 109 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
 | [Gateways and routers](#gateways-and-routers) | 244 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 33 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **771** |
+| **Total** | **772** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -513,6 +513,7 @@ Companies that train their own foundation models.
 | [StreamLake \(Kuaishou Vanchin\)](https://www.streamlake.ai) | `https://vanchin.streamlake.ai/api/gateway/v1/endpoints` | kat-coder-pro-v2.5 | `STREAMLAKE_API_KEY` |
 | [Tencent Coding Plan \(China\)](https://cloud.tencent.com) | `https://api.lkeap.cloud.tencent.com/coding/v3` | tc-code-latest | `TENCENT_CODING_PLAN_API_KEY` |
 | [Tencent Token Plan \(International\)](https://intl.cloud.tencent.com) | `https://tokenhub-intl.tencentcloudmaas.com/plan/v3` | hy4-flash, minimax-m3, kimi-k3.1-pro | `TENCENT_TOKEN_PLAN_API_KEY` |
+| [Arka \(BuildItOmi\)](https://arka.builditomi.com) | `https://api.builditomi.com/v1` | arka-1.3-max, arka-1.2-max | `ARKA_API_KEY` |
 
 ## Inference platforms
 

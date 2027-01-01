@@ -10648,6 +10648,10 @@
       "broadnet/cohere-transcribe",
       "broadnet/translate",
       "broadnet/decider-1"
+    ],
+    "arka-builditomi": [
+      "arka-1.3-max",
+      "arka-1.2-max"
     ]
   }
 }
