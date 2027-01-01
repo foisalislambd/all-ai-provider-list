@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31T04:13:07.356743+00:00",
-  "total_providers": 769,
-  "total_models": 10926,
+  "updated_at": "2027-01-01T04:14:01.968158+00:00",
+  "total_providers": 771,
+  "total_models": 10942,
   "providers": {
     "openai": {
       "provider_id": 1,
@@ -19964,6 +19964,46 @@
         "nano-banana-3",
         "gpt-6.2-sol",
         "gemini-helium"
+      ]
+    },
+    "arcium-blackthorn": {
+      "provider_id": 771,
+      "provider_name": "Arcium Blackthorn",
+      "category": "IaaS",
+      "api_base_url": "https://bt-api.arcium.com/v1",
+      "models_endpoint": "https://bt-api.arcium.com/v1/models",
+      "count": 2,
+      "source": "static",
+      "updated_at": "2027-01-01T04:14:01.968158+00:00",
+      "models": [
+        "qwen4-35b-a3b-bllm",
+        "deepseek-v4.1-flash"
+      ]
+    },
+    "broadnet": {
+      "provider_id": 772,
+      "provider_name": "BroadNet Inference",
+      "category": "IaaS",
+      "api_base_url": "https://inference.broadnet.ai/v1",
+      "models_endpoint": "https://inference.broadnet.ai/v1/models",
+      "count": 14,
+      "source": "static",
+      "updated_at": "2027-01-01T04:14:01.968158+00:00",
+      "models": [
+        "broadnet/deepseek-v4.1-flash",
+        "broadnet/glm-5.4",
+        "broadnet/glm-5.3",
+        "broadnet/glm-5.3-flash",
+        "broadnet/qwen3.8-27b",
+        "broadnet/qwen4-35b-a3b",
+        "broadnet/hy4-flash",
+        "broadnet/hy4.1-flash",
+        "broadnet/nemotron-3.5-lightning",
+        "broadnet/gemma-4-26b-a4b",
+        "broadnet/cohere-transcribe-arabic",
+        "broadnet/cohere-transcribe",
+        "broadnet/translate",
+        "broadnet/decider-1"
       ]
     }
   }

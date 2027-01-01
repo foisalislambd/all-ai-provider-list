@@ -1,8 +1,8 @@
 # All AI providers
 
-**769 providers** · 9,592 provider–model entries · API URLs, env vars, and model names in one place.
+**771 providers** · 9,608 provider–model entries · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-31.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2027-01-01.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -407,7 +407,7 @@ print(client.chat.completions.create(
 | Category | Count |
 |----------|-------|
 | [Frontier labs](#frontier-labs) | 82 |
-| [Inference platforms](#inference-platforms) | 107 |
+| [Inference platforms](#inference-platforms) | 109 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
 | [Gateways and routers](#gateways-and-routers) | 244 |
 | [Aggregators](#aggregators) | 35 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 33 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **769** |
+| **Total** | **771** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -627,6 +627,8 @@ Hosted open-weight models — usually cheaper and faster.
 | [Watt Cloud](https://watt-cloud.com) | `https://api.watt-cloud.com/v1` | GLM-5.3, DeepSeek-V4.1-Flash-1017, GLM-5.1 | `WATT_API_KEY` |
 | [ZeroGPU](https://zerogpu.ai) | `https://api.zerogpu.ai/v1` | gpt-4.1-mini, qwen3-30b-a3b-fp8, llama-3.1-8b-instruct-fast | `ZEROGPU_API_KEY` |
 | [NotHoly](https://notholy.com) | `https://api.notholy.com/v1` | notholy-vector-1214, notholy-specter, notholy-pulse | `NOTHOLY_API_KEY` |
+| [Arcium Blackthorn](https://www.arcium.com/blackthorn) | `https://bt-api.arcium.com/v1` | qwen4-35b-a3b-bllm, deepseek-v4.1-flash | `BLACKTHORN_API_KEY` |
+| [BroadNet Inference](https://inference.broadnet.ai) | `https://inference.broadnet.ai/v1` | broadnet/deepseek-v4.1-flash, broadnet/glm-5.4, broadnet/glm-5.3-flash | `BROADNET_API_KEY` |
 
 ## Cloud and enterprise
 
