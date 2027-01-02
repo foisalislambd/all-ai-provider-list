@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-02T04:13:28.268073+00:00",
-  "total_providers": 773,
-  "total_models": 10947,
+  "updated_at": "2027-01-02T04:13:45.947916+00:00",
+  "total_providers": 774,
+  "total_models": 10967,
   "providers": {
     "openai": {
       "provider_id": 1,
@@ -20033,6 +20033,38 @@
         "openai/gpt-4o-mini",
         "openai/gpt-5-mini",
         "google/gemma-4-31b-it"
+      ]
+    },
+    "supertoken": {
+      "provider_id": 775,
+      "provider_name": "SuperToken",
+      "category": "Gateway",
+      "api_base_url": "https://api.supertoken.id/v1",
+      "models_endpoint": "https://api.supertoken.id/v1/models",
+      "count": 20,
+      "source": "static",
+      "updated_at": "2027-01-02T04:13:45.947916+00:00",
+      "models": [
+        "FlintV1",
+        "supertoken/Sage-S2.1-Flash",
+        "supertoken/agnes-3.0-flash",
+        "supertoken/auto",
+        "supertoken/auto-v6.2",
+        "supertoken/claude-fable-5-2",
+        "supertoken/claude-haiku-5-5",
+        "supertoken/deepseek-v4.1-flash-1017",
+        "supertoken/deepseek-v4.1-flash-1214",
+        "supertoken/deepseek-v4.1-flash-1214-unrestricted",
+        "supertoken/glm-5.3-flash",
+        "supertoken/glm-5.3-unrestricted",
+        "supertoken/gpt-6-luna",
+        "supertoken/gpt-6-tera",
+        "supertoken/muse-ember-1-1",
+        "supertoken/qwen4-pro-max",
+        "supertoken/sensenova-6.9-flash",
+        "supertoken/solar-mini-4-5",
+        "supertoken/subq-savant-1.4",
+        "supertoken/subq-savant-1.5"
       ]
     }
   }

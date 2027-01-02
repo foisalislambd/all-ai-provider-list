@@ -13328,5 +13328,24 @@
     "env_variable": "INFRON_API_KEY",
     "openai_compatible": true,
     "notes": "OpenAI-compatible chat completions with provider ordering and per-request fallback controls. Use the full model ID, including its prefix."
+  },
+  {
+    "id": 775,
+    "name": "SuperToken",
+    "slug": "supertoken",
+    "aliases": [
+      "supertoken-id"
+    ],
+    "category": "Gateway",
+    "website": "https://supertoken.id/en/",
+    "api_base_url": "https://api.supertoken.id/v1",
+    "popular_models": [
+      "supertoken/glm-5.3-flash",
+      "supertoken/deepseek-v4.1-flash-1214",
+      "supertoken/gpt-6-luna"
+    ],
+    "env_variable": "SUPERTOKEN_API_KEY",
+    "openai_compatible": true,
+    "notes": "Prepaid multi-model gateway with OpenAI- and Anthropic-compatible endpoints; prepaid IDR packages paid by QRIS, virtual account, debit card, or USDC (Base, BEP-20)."
   }
 ]

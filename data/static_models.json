@@ -10652,6 +10652,28 @@
     "arka-builditomi": [
       "arka-1.3-max",
       "arka-1.2-max"
+    ],
+    "supertoken": [
+      "FlintV1",
+      "supertoken/Sage-S2.1-Flash",
+      "supertoken/agnes-3.0-flash",
+      "supertoken/auto",
+      "supertoken/auto-v6.2",
+      "supertoken/claude-fable-5-2",
+      "supertoken/claude-haiku-5-5",
+      "supertoken/deepseek-v4.1-flash-1017",
+      "supertoken/deepseek-v4.1-flash-1214",
+      "supertoken/deepseek-v4.1-flash-1214-unrestricted",
+      "supertoken/glm-5.3-flash",
+      "supertoken/glm-5.3-unrestricted",
+      "supertoken/gpt-6-luna",
+      "supertoken/gpt-6-tera",
+      "supertoken/muse-ember-1-1",
+      "supertoken/qwen4-pro-max",
+      "supertoken/sensenova-6.9-flash",
+      "supertoken/solar-mini-4-5",
+      "supertoken/subq-savant-1.4",
+      "supertoken/subq-savant-1.5"
     ]
   }
 }

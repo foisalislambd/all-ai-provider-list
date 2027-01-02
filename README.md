@@ -1,6 +1,6 @@
 # All AI providers
 
-**773 providers** · 9,613 provider–model entries · API URLs, env vars, and model names in one place.
+**774 providers** · 9,633 provider–model entries · API URLs, env vars, and model names in one place.
 
 Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2027-01-02.
 
@@ -409,7 +409,7 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 83 |
 | [Inference platforms](#inference-platforms) | 109 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 245 |
+| [Gateways and routers](#gateways-and-routers) | 246 |
 | [Aggregators](#aggregators) | 35 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 33 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **773** |
+| **Total** | **774** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -950,6 +950,7 @@ One key, many upstream providers.
 | [Deftrouter](https://deftrouter.com) | `https://api.deftrouter.com/v1` | openai-gpt-5-4-mini, google-gemini-3-5-flash, openai-gpt-6-2-sol | `DEFTROUTER_API_KEY` |
 | [IZITOK](https://izitok.com) | `https://api.izitok.com/v1` | seedance-2-6, kling-4.0, nano-banana-3 | `IZITOK_API_KEY` |
 | [Infron](https://infron.ai) | `https://llm.onerouter.pro/v1` | openai/gpt-4o-mini, openai/gpt-5-mini, google/gemma-4-31b-it | `INFRON_API_KEY` |
+| [SuperToken](https://supertoken.id/en/) | `https://api.supertoken.id/v1` | supertoken/glm-5.3-flash, supertoken/deepseek-v4.1-flash-1214, supertoken/gpt-6-luna | `SUPERTOKEN_API_KEY` |
 
 ## Aggregators
 
