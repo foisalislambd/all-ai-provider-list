@@ -1,6 +1,6 @@
 # All AI providers
 
-**774 providers** · 9,633 provider–model entries · API URLs, env vars, and model names in one place.
+**774 providers** · 9,643 provider–model entries · API URLs, env vars, and model names in one place.
 
 Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2027-01-02.
 
@@ -650,7 +650,7 @@ Azure, Bedrock, Vertex, and regional clouds.
 | [Phala](https://phala.network) | POST /v1/chat/completions | unsloth/Qwen2.5-72B-Instruct | `PHALA_API_KEY` |
 | [Poolside](https://poolside.ai) | `https://divers.poolsi.de/openai/v1/` | Laguna XS.2, Laguna M.1 | `POOLSIDE_API_KEY` |
 | [Venice](https://venice.ai) | `https://api.venice.ai/api/v1` | llama-3.3-70b, fluently-xl | `VENICE_API_KEY` |
-| [Wafer](https://wafer.ai) | `https://pass.wafer.ai/v1` | Qwen3.5-397B-A17B, GLM-5.1 | `WAFER_API_KEY` |
+| [Wafer](https://wafer.ai) | `https://pass.wafer.ai/v1` | GLM-5.3, Kimi-K3.1-Pro, DeepSeek-V4.1-Flash | `WAFER_API_KEY` |
 | [Azure OpenAI](https://azure.microsoft.com) | `https://<resource>.openai.azure.com/openai/v1` | GPT-5, Claude, Llama | `AZURE_OPENAI_API_KEY` |
 | [Google Vertex AI](https://cloud.google.com/vertex-ai) | `https://us-central1-aiplatform.googleapis.com/v1/projects` | Gemini, Claude, partner models | `GOOGLE_APPLICATION_CREDENTIALS` |
 | [Amazon Bedrock](https://aws.amazon.com/bedrock) | `https://bedrock-runtime.<region>.amazonaws.com` | Claude, Llama, Titan | `AWS_ACCESS_KEY_ID` |

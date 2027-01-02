@@ -1108,8 +1108,9 @@
     "website": "https://wafer.ai",
     "api_base_url": "https://pass.wafer.ai/v1",
     "popular_models": [
-      "Qwen3.5-397B-A17B",
-      "GLM-5.1"
+      "GLM-5.3",
+      "Kimi-K3.1-Pro",
+      "DeepSeek-V4.1-Flash"
     ],
     "env_variable": "WAFER_API_KEY",
     "openai_compatible": true,
