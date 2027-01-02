@@ -1,0 +1,40 @@
+{
+  "name": "SuperToken",
+  "slug": "supertoken",
+  "aliases": [
+    "supertoken-id"
+  ],
+  "category": "Gateway",
+  "website": "https://supertoken.id/en/",
+  "api_base_url": "https://api.supertoken.id/v1",
+  "popular_models": [
+    "supertoken/glm-5.3-flash",
+    "supertoken/deepseek-v4.1-flash-1214",
+    "supertoken/gpt-6-luna"
+  ],
+  "env_variable": "SUPERTOKEN_API_KEY",
+  "openai_compatible": true,
+  "notes": "Prepaid multi-model gateway with OpenAI- and Anthropic-compatible endpoints; prepaid IDR packages paid by QRIS, virtual account, debit card, or USDC (Base, BEP-20).",
+  "models": [
+    "FlintV1",
+    "supertoken/Sage-S2.1-Flash",
+    "supertoken/agnes-3.0-flash",
+    "supertoken/auto",
+    "supertoken/auto-v6.2",
+    "supertoken/claude-fable-5-2",
+    "supertoken/claude-haiku-5-5",
+    "supertoken/deepseek-v4.1-flash-1017",
+    "supertoken/deepseek-v4.1-flash-1214",
+    "supertoken/deepseek-v4.1-flash-1214-unrestricted",
+    "supertoken/glm-5.3-flash",
+    "supertoken/glm-5.3-unrestricted",
+    "supertoken/gpt-6-luna",
+    "supertoken/gpt-6-tera",
+    "supertoken/muse-ember-1-1",
+    "supertoken/qwen4-pro-max",
+    "supertoken/sensenova-6.9-flash",
+    "supertoken/solar-mini-4-5",
+    "supertoken/subq-savant-1.4",
+    "supertoken/subq-savant-1.5"
+  ]
+}
